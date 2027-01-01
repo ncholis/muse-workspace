@@ -3,7 +3,7 @@
 <p align="center">Pindah akun tanpa login ulang. Pantau semua Muse di satu papan dan bagi tugas dalam satu tim.</p>
 
 <p align="center">
-  <a href="https://github.com/ncholis/muse-workspace/releases/download/v0.7.0/muse-workspace_0.7.0_x64-setup.exe"><img src="https://img.shields.io/badge/Windows-0.7.0%20%C2%B7%20EXE-2563EB?style=for-the-badge" alt="Unduh Windows 0.7.0 EXE"></a>
+  <a href="https://github.com/ncholis/muse-workspace/releases/download/v0.8.0/muse-workspace_0.8.0_x64-setup.exe"><img src="https://img.shields.io/badge/Windows-0.8.0%20%C2%B7%20EXE-2563EB?style=for-the-badge" alt="Unduh Windows 0.8.0 EXE"></a>
   <a href="https://github.com/ncholis/muse-workspace/releases/download/android-v0.1.0-beta12/MuseWorkspace-beta.apk"><img src="https://img.shields.io/badge/Android-Beta%2012%20%C2%B7%20APK-087F5B?style=for-the-badge" alt="Unduh Android Beta 12 APK"></a>
 </p>
 <p align="center"><strong>Indonesia</strong> · <a href="./README.en.md">English</a></p>
@@ -14,7 +14,7 @@
   <sub>Tema terang di laptop dan tema Nila di browser HP. Semua akun dan percakapan adalah contoh.</sub>
 </p>
 
-<p align="center"><a href="#yang-baru-di-070">Yang baru</a> &nbsp; · &nbsp; <a href="#perbandingan-fitur">Perbandingan fitur</a> &nbsp; · &nbsp; <a href="#smart-group">Smart Group</a> &nbsp; · &nbsp; <a href="#instalasi-windows">Instalasi Windows</a> &nbsp; · &nbsp; <a href="#android-mandiri">Android mandiri</a> &nbsp; · &nbsp; <a href="#akses-dari-hp">Akses dari HP</a> &nbsp; · &nbsp; <a href="#backup-dan-privasi">Backup dan privasi</a> &nbsp; · &nbsp; <a href="#solusi-cepat">Solusi cepat</a></p>
+<p align="center"><a href="#yang-baru-di-080">Yang baru</a> &nbsp; · &nbsp; <a href="#perbandingan-fitur">Perbandingan fitur</a> &nbsp; · &nbsp; <a href="#smart-group">Smart Group</a> &nbsp; · &nbsp; <a href="#instalasi-windows">Instalasi Windows</a> &nbsp; · &nbsp; <a href="#android-mandiri">Android mandiri</a> &nbsp; · &nbsp; <a href="#akses-dari-hp">Akses dari HP</a> &nbsp; · &nbsp; <a href="#backup-dan-privasi">Backup dan privasi</a> &nbsp; · &nbsp; <a href="#solusi-cepat">Solusi cepat</a></p>
 
 ## Mulai di perangkatmu
 
@@ -22,7 +22,7 @@ Pilih **Windows** untuk memakai beberapa AI dalam satu grup atau mengatur VPN pe
 
 | Unduhan | Versi | Persyaratan |
 | --- | --- | --- |
-| [Installer Windows (.exe)](https://github.com/ncholis/muse-workspace/releases/download/v0.7.0/muse-workspace_0.7.0_x64-setup.exe) | [0.7.0](https://github.com/ncholis/muse-workspace/releases/tag/v0.7.0) | Windows 10 atau 11 x64, WebView2 |
+| [Installer Windows (.exe)](https://github.com/ncholis/muse-workspace/releases/download/v0.8.0/muse-workspace_0.8.0_x64-setup.exe) | [0.8.0](https://github.com/ncholis/muse-workspace/releases/tag/v0.8.0) | Windows 10 atau 11 x64, WebView2 |
 | [Aplikasi Android (.apk)](https://github.com/ncholis/muse-workspace/releases/download/android-v0.1.0-beta12/MuseWorkspace-beta.apk) | [0.1.0-beta12](https://github.com/ncholis/muse-workspace/releases/tag/android-v0.1.0-beta12) | Android 9 ke atas, Android System WebView |
 
 **Ingin memakai sesi laptop di HP?** Gunakan [browser HP lewat Tailscale](#akses-dari-hp) dan biarkan laptop menyala. APK menyimpan sesi sendiri. Akun, prompt, dan skill tidak otomatis tersinkron antarperangkat.
@@ -31,7 +31,11 @@ Pilih **Windows** untuk memakai beberapa AI dalam satu grup atau mengatur VPN pe
 2. Masuk ke [akun pertama](#akun-pertama) dan perbarui kuota.
 3. Buka chat atau tambahkan akun kedua untuk mencoba [Smart Group](#smart-group).
 
-## Yang baru di 0.7.0
+## Yang baru di 0.8.0
+
+**Backup menyertakan grup.** Anggota, peran, dan isi obrolan grup ikut tersimpan dan pulih bersama akunnya. AI lain dan VPN tetap perlu diatur ulang. Lihat [backup dan privasi](#backup-dan-privasi).
+
+### Dari 0.7.0
 
 <table>
   <tr>
@@ -59,6 +63,7 @@ Pilih **Windows** untuk memakai beberapa AI dalam satu grup atau mengatur VPN pe
 
 | Rilis | Tanggal | Sorotan |
 | --- | --- | --- |
+| [Windows 0.8.0](https://github.com/ncholis/muse-workspace/releases/tag/v0.8.0) | 1 Jan 2027 | Backup menyertakan grup beserta isi obrolannya |
 | [Windows 0.7.0](https://github.com/ncholis/muse-workspace/releases/tag/v0.7.0) | 23 Des 2026 | Tampilan baru, persetujuan di kartu akun, chat antar-Muse, jendela kecil |
 | [Android 0.1.0-beta12](https://github.com/ncholis/muse-workspace/releases/tag/android-v0.1.0-beta12) | 27 Des 2026 | WireGuard atau proxy per akun, hapus grup |
 | [Android 0.1.0-beta11](https://github.com/ncholis/muse-workspace/releases/tag/android-v0.1.0-beta11) | 23 Des 2026 | Nama kontak di chat grup tidak lagi terpotong |
