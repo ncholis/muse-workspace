@@ -28,7 +28,8 @@ Terima kasih sudah tertarik membantu muse-workspace.
 ## Aturan proyek
 
 - Jangan memasukkan cookie, token, kata sandi, atau data akun asli ke kode, uji, log, maupun tangkapan layar.
-- Jangan menambahkan telemetri, persetujuan otomatis, atau rotasi akun otomatis.
+- Jangan menambahkan telemetri atau rotasi akun otomatis.
+- Persetujuan otomatis harus tetap mati sejak awal, dan hanya pemilik yang menyalakannya setelah membaca peringatan. Jangan memperluasnya ke tombol "Selalu izinkan" atau undangan Muse Network.
 - Jelaskan alasan setiap dependensi baru.
 - Kode dari proyek lain harus berlisensi cocok dan mencantumkan sumbernya.
 
