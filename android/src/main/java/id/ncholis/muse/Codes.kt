@@ -223,9 +223,32 @@ fun CodesDialog(accounts: List<Account>, prefs: SharedPreferences, close: () -> 
         }, enabled = chosen.isNotEmpty()) { Text("Salin kode") } })
 }
 
+/** Mengambil dan menyalin kode satu akun langsung dari menunya. */
+@Composable
+internal fun CopyInvite(account: Account, close: () -> Unit) {
+    val context = LocalContext.current
+    fun finish(message: String) {
+        Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+        close()
+    }
+    LaunchedEffect(Unit) { Toast.makeText(context, "Mengambil kode ${account.name}…", Toast.LENGTH_SHORT).show() }
+    ReadInvite(account, { finish("Jalur ${account.name} tidak tersambung.") }) { found ->
+        finish(when {
+            found == null -> "Kode ${account.name} tidak terbaca. Coba lagi."
+            found.code.isNotEmpty() -> {
+                context.getSystemService(ClipboardManager::class.java)
+                    .setPrimaryClip(ClipData.newPlainText("Kode undangan Muse", found.code))
+                "Kode ${account.name} tersalin: ${found.code}"
+            }
+            found.left == 0 -> "Undangan ${account.name} sudah habis."
+            else -> "${account.name} belum punya kode undangan."
+        })
+    }
+}
+
 /** Membuka satu akun tersembunyi, membaca kodenya, lalu menutupnya lagi. */
 @Composable
-private fun ReadInvite(account: Account, unreachable: () -> Unit, done: (InviteCode?) -> Unit) {
+internal fun ReadInvite(account: Account, unreachable: () -> Unit, done: (InviteCode?) -> Unit) {
     val context: Context = LocalContext.current
     if (!Routes.allowed(account.id)) {
         LaunchedEffect(Unit) { if (Routes.use(account.id) != null) unreachable() }

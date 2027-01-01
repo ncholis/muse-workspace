@@ -375,6 +375,7 @@ function editAccount(a) {
       h('button', { type: 'button', textContent: 'Perbarui kuota', onclick: close(() => refresh(a.id)) }),
       h('button', { type: 'button', textContent: a.logged_in ? 'Buka di laptop' : 'Login di laptop', onclick: close(() => login(a.id)) }),
       state.local ? h('button', { type: 'button', textContent: 'Buka undangan Muse', onclick: close(() => openMuseInvite(a)) }) : null,
+      a.logged_in ? h('button', { type: 'button', textContent: 'Salin kode undangan', onclick: close(() => copyInvite(a)) }) : null,
       h('button', { type: 'button', textContent: 'Redeem kode', onclick: close(() => redeem(a)) }),
       h('button', { type: 'button', textContent: 'Ekspor obrolan', onclick: close(() => exportAccount(a)) }),
       state.local ? h('button', { type: 'button', textContent: 'Atur VPN', onclick: () => { $('dialog').close(); editAccountVpn(a); } }) : '',

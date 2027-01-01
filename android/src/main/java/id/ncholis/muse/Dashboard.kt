@@ -90,6 +90,8 @@ fun ColumnScope.Dashboard(ids: List<String>, prefs: SharedPreferences, multi: Bo
     var routing by remember { mutableStateOf<Account?>(null) }
     var codes by remember { mutableStateOf(false) }
     if (codes) CodesDialog(connected(usable), prefs) { codes = false }
+    var copying by remember { mutableStateOf<Account?>(null) }
+    copying?.let { a -> key(a.id) { CopyInvite(a) { copying = null } } }
     routing?.let { a -> RouteDialog(a.id, a.name) { routing = null; revision++ } }
     val updating = queue.firstOrNull()
     if (updating != null) key(updating) {
@@ -297,6 +299,7 @@ fun ColumnScope.Dashboard(ids: List<String>, prefs: SharedPreferences, multi: Bo
                         revision++
                     }, all = all, canDelete = updating == null, canRefresh = a in usable && updating == null,
                     refresh = { failed = 0; queue = listOf(a.id) },
+                    invite = { queue = emptyList(); copying = a }.takeIf { a in connected && copying == null },
                     route = { queue = emptyList(); routing = a }, routeLabel = Routes.label(a.id),
                     affected = { prefs.affectedGroups(a.id) },
                     remove = {
@@ -384,7 +387,7 @@ private fun AccountRow(a: Account, expanded: Boolean, enabled: Boolean, updating
     accent: Color, recent: Boolean, unread: Boolean, expand: () -> Unit, open: () -> Unit,
     save: (String, String, Boolean) -> Unit, all: List<Account>, canDelete: Boolean, canRefresh: Boolean,
     refresh: () -> Unit, affected: () -> List<GroupChange>, remove: () -> Unit, live: String? = null,
-    last: String = "", working: Boolean = false, route: () -> Unit = {}, routeLabel: String = "") {
+    last: String = "", working: Boolean = false, invite: (() -> Unit)? = null, route: () -> Unit = {}, routeLabel: String = "") {
     val c = MaterialTheme.colorScheme
     val t = MaterialTheme.typography
     var menu by remember { mutableStateOf(false) }
@@ -446,6 +449,7 @@ private fun AccountRow(a: Account, expanded: Boolean, enabled: Boolean, updating
                     DropdownMenuItem({ Text(if (a.pinned) "Lepas sematan" else "Sematkan") },
                         { menu = false; save(a.name, a.tags, !a.pinned) })
                     DropdownMenuItem({ Text("Perbarui kuota") }, { menu = false; refresh() }, enabled = canRefresh)
+                    DropdownMenuItem({ Text("Salin kode undangan") }, { menu = false; invite?.invoke() }, enabled = invite != null)
                     DropdownMenuItem({ Text("Ubah nama dan tag") }, { menu = false; edit = true })
                     DropdownMenuItem({ Text("Atur jalur") }, { menu = false; route() })
                     HorizontalDivider()

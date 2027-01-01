@@ -39,6 +39,29 @@ function usageLines(q) {
 /** Kode tiap akun yang sudah diambil sejak halaman dibuka. Kuncinya ID akun. */
 const invites = new Map();
 
+/** Menyalin kode satu akun langsung dari menunya. */
+async function copyInvite(a) {
+  if (!invites.get(a.id)?.code) {
+    toast(`Mengambil kode ${a.alias}…`);
+    invites.set(a.id, await api('GET', `/accounts/${a.id}/invite`));
+  }
+  const { code, left } = invites.get(a.id);
+  if (!code) return toast(left === 0 ? `Undangan ${a.alias} sudah habis.` : `${a.alias} belum punya kode undangan.`);
+  try {
+    await navigator.clipboard.writeText(code);
+    toast(`Kode ${a.alias} tersalin: ${code}`);
+  } catch (_) {
+    // Browser bisa menolak bila pengambilan kodenya terlalu lama sejak diklik, jadi pemilik mengklik sekali lagi.
+    ask({
+      title: `Kode undangan ${a.alias}`, ok: 'Salin', body: [h('p', { textContent: code })],
+      submit: async () => {
+        try { await navigator.clipboard.writeText(code); } catch (_) { fail('Browser menolak menyalin. Pilih kodenya, lalu salin sendiri.'); }
+        toast('Kode tersalin.');
+      },
+    });
+  }
+}
+
 function openCodes() {
   const picked = new Set();
   const list = h('ul', { className: 'codes' });

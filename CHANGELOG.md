@@ -6,14 +6,14 @@ Semua perubahan penting Muse Workspace dicatat di sini. Susunannya mengikuti [Ke
 
 ## [0.9.0] - 2027-01-02
 
-- **Kode undangan** di papan Akun: ambil kode undangan dari semua akun yang login sekaligus, tambahkan kode sendiri lewat tempelan atau berkas `.txt`, lalu centang yang mau disalin atau diekspor ke CSV. **Salin ajakan** menyalin teks ajakan dari Muse. Kode tetap ditukar sendiri di Muse.
+- **Kode undangan** di papan Akun: ambil kode undangan dari semua akun yang login sekaligus, tambahkan kode sendiri lewat tempelan atau berkas `.txt`, lalu centang yang mau disalin atau diekspor ke CSV. **Salin ajakan** menyalin teks ajakan dari Muse. Untuk satu akun saja, pilih **⋯ → Salin kode undangan** di akunnya. Kode tetap ditukar sendiri di Muse.
 - **Pengaturan → Pulihkan** menerima berkas **Salin ke Windows** dari aplikasi Android, beserta sesi loginnya. Status login akun langsung diperiksa setelah pemulihan.
 - Kartu akun menampilkan persentase kuota terpakai, waktu reset, dan sisa token tambahan.
 
 ## Android 0.1.0-beta13 - 2027-01-02
 
 - **Salin ke Windows** di **Setelan → Cadangan** menyalin akun yang dipilih beserta sesi loginnya ke aplikasi Windows 0.9.0. Akun di HP tetap ada. Berkasnya terenkripsi, tetapi setara dengan akses ke akun itu. VPN dan proxy tidak ikut.
-- **Kode** di tab Akun: ambil kode undangan dari semua akun yang login sekaligus, tambahkan kode sendiri lewat tempelan atau berkas `.txt`, lalu centang yang mau disalin atau diekspor ke CSV. **Salin ajakan** menyalin teks ajakan dari Muse. Kode tetap ditukar sendiri di Muse.
+- **Kode** di tab Akun: ambil kode undangan dari semua akun yang login sekaligus, tambahkan kode sendiri lewat tempelan atau berkas `.txt`, lalu centang yang mau disalin atau diekspor ke CSV. **Salin ajakan** menyalin teks ajakan dari Muse. Untuk satu akun saja, pilih **⋮ → Salin kode undangan** di akunnya. Kode tetap ditukar sendiri di Muse.
 - **Detail kuota** menampilkan persentase terpakai dan sisa token tambahan.
 
 ## [0.8.0] - 2027-01-01

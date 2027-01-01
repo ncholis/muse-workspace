@@ -28,3 +28,32 @@ test('pemakaian menampilkan persentase, reset, dan sisa token', () => {
   assert.deepEqual(call('usageLines', { plan_used_percent: null, reset_text: null, extra_value: '5% used' }), ['Tambahan · 5% used']);
   assert.deepEqual(call('usageLines', null), []);
 });
+
+test('kode satu akun disalin dari menunya, dan undangan yang habis dijelaskan', async () => {
+  const copied = [];
+  const toasts = [];
+  const replies = { a: { code: 'ABC1DE', left: 28 }, b: { code: '', left: 0 }, c: { code: '', left: null } };
+  let calls = 0;
+  let refuse = false;
+  let dialog = null;
+  const page = vm.createContext({
+    $: () => ({}), toast: (t) => toasts.push(t), h: (tag, props) => props, ask: (d) => { dialog = d; }, fail: (t) => { throw new Error(t); },
+    api: async (method, path) => { calls++; return replies[path.split('/')[2]]; },
+    navigator: { clipboard: { writeText: async (t) => { if (refuse) throw new Error('ditolak'); copied.push(t); } } },
+  });
+  vm.runInContext(readFileSync(join(__dirname, '../../web/js/codes.js'), 'utf8'), page);
+  const copy = (id) => vm.runInContext(`copyInvite({ id: '${id}', alias: 'Akun ${id}' })`, page);
+  await copy('a');
+  await copy('a');
+  assert.deepEqual([copied, calls], [['ABC1DE', 'ABC1DE'], 1]);
+  await copy('b');
+  assert.equal(toasts.at(-1), 'Undangan Akun b sudah habis.');
+  await copy('c');
+  assert.equal(toasts.at(-1), 'Akun c belum punya kode undangan.');
+  refuse = true;
+  await copy('a');
+  assert.equal(dialog.body[0].textContent, 'ABC1DE');
+  refuse = false;
+  await dialog.submit();
+  assert.equal(copied.length, 3);
+});
