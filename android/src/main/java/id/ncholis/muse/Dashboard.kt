@@ -190,7 +190,7 @@ fun ColumnScope.Dashboard(ids: List<String>, prefs: SharedPreferences, multi: Bo
                 Text(" Tambah")
             }
         }
-        if (updating != null) LinearProgressIndicator(Modifier.fillMaxWidth())
+        if (updating != null || copying != null) LinearProgressIndicator(Modifier.fillMaxWidth())
         if (failed > 0) Text("$failed akun gagal diperbarui. Data lama tetap ditampilkan.",
             Modifier.padding(horizontal = 18.dp), style = t.bodySmall, color = c.error)
         val labels = listOf("Semua akun", "Terhubung", "Perlu masuk", "Disematkan")
@@ -286,7 +286,7 @@ fun ColumnScope.Dashboard(ids: List<String>, prefs: SharedPreferences, multi: Bo
             itemsIndexed(visible, key = { _, it -> it.id }) { index, a ->
                 Box(Modifier.animateItem().rise(index)) { AccountRow(
                     last = live[a.id]?.optString("last").orEmpty(), working = live[a.id]?.optBoolean("working") == true,
-                    live = live[a.id]?.let {
+                    live = if (copying?.id == a.id) "Mengambil kode…" else live[a.id]?.let {
                         if (it.optJSONArray("approvals")?.length() ?: 0 > 0) "Menunggu Anda" else if (it.optBoolean("working")) "Sedang menulis" else null
                     },
                     a = a, expanded = expanded == a.id, enabled = a in usable, updating = updating == a.id, accent = accent,
