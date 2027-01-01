@@ -128,7 +128,8 @@
 .station-info { flex: 1; display: grid; gap: 14px; align-content: space-between; padding: 14px 16px 16px; }
 .station-who { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; align-items: baseline; }
 .station h3 { font-size: 1.25rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.station-who > :nth-child(2n) { text-align: right; }
+.station-who > :nth-child(2n):not(.usage) { text-align: right; }
+.station-who .usage { grid-column: 1 / -1; color: var(--soft); font-size: .85rem; }
 .station-left { font-size: 1.25rem; font-weight: 800; letter-spacing: -.03em; }
 .station-state { font-size: .9rem; font-weight: 700; color: var(--muted); }
 .station.ready .station-state { color: var(--green); }

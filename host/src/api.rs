@@ -327,6 +327,8 @@ pub fn router<E: Engine>(app: Arc<App<E>>) -> Router {
         .route("/accounts", post(add_account))
         .route("/accounts/{id}", patch(edit_account).delete(remove_account))
         .route("/accounts/{id}/network", put(edit_account_network).delete(remove_account_network))
+        .route("/accounts/{id}/invite", get(read_invite))
+        .route("/codes", put(save_codes))
         .route("/accounts/{id}/network/test", post(test_account_network))
         .route("/accounts/{id}/login", post(login))
         .route("/accounts/{id}/pip", post(pip))
@@ -503,7 +505,7 @@ async fn state<E: Engine>(
         .collect();
     Json(json!({
         "accounts": data.accounts, "skills": data.skills, "devices": devices, "groups": groups,
-        "prompts": data.prompts,
+        "prompts": data.prompts, "codes": data.codes,
         "agents": data.agents.iter().map(public_agent).collect::<Vec<_>>(),
         "network": {
             "enabled": data.network.enabled, "kind": data.network.kind, "country": data.network.country,
@@ -921,6 +923,38 @@ async fn refresh<E: Engine>(State(app): Shared<E>, Path(id): Path<String>) -> Ou
         a.quota = quota::merge(a.quota.take(), Some(fresh));
         Ok(Json(a.clone()))
     })
+}
+
+async fn read_invite<E: Engine>(State(app): Shared<E>, Path(id): Path<String>) -> Outcome {
+    app.account(&id)?;
+    Ok(Json(app.note_login(&id, app.engine.invite(&id).await)?))
+}
+
+#[derive(Deserialize)]
+struct Codes {
+    codes: Vec<String>,
+}
+
+/// Mengganti daftar kode milik pemilik. Kode ganda dibuang.
+async fn save_codes<E: Engine>(State(app): Shared<E>, Json(body): Json<Codes>) -> Outcome {
+    let mut codes: Vec<String> = Vec::new();
+    for code in body.codes {
+        let plain = code.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_');
+        if !plain || !(4..=200).contains(&code.len()) {
+            return Err(Failure::bad("kode_undangan_tidak_sah"));
+        }
+        if !codes.contains(&code) {
+            codes.push(code);
+        }
+    }
+    if codes.len() > 1000 {
+        return Err(Failure::bad("kode_terlalu_banyak"));
+    }
+    app.update(|d| {
+        d.codes.clone_from(&codes);
+        Ok(())
+    })?;
+    Ok(Json(json!({ "codes": codes })))
 }
 
 async fn new_chat<E: Engine>(State(app): Shared<E>, Path(id): Path<String>) -> Outcome {

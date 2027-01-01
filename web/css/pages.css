@@ -47,6 +47,12 @@ dialog::backdrop { background: #12151170; }
 dialog h2 { margin-bottom: 14px; font-size: 1.35rem; }
 dialog textarea { min-height: 180px; resize: vertical; }
 dialog .row { margin-top: 18px; }
+.codes { max-height: 34vh; overflow: auto; margin: 12px 0 18px; padding: 0; list-style: none; border-block: 1px solid var(--line); }
+.codes ~ textarea { min-height: 84px; }
+.codes li { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.codes .check { flex: 1; min-width: 0; }
+.codes .check span { min-width: 0; overflow-wrap: anywhere; }
+.codes .meta { display: block; }
 dialog .end { border-top: 1px solid var(--line); padding-top: 18px; }
 dialog button { white-space: normal; }
 .pick { max-height: 45dvh; overflow-y: auto; }

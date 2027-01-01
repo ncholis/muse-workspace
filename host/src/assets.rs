@@ -4,6 +4,7 @@ pub const JS: &[u8] = concat!(
     include_str!("../../web/js/core.js"),
     include_str!("../../web/js/icons.js"),
     include_str!("../../web/js/accounts.js"),
+    include_str!("../../web/js/codes.js"),
     include_str!("../../web/js/chat.js"),
     include_str!("../../web/js/live.js"),
     include_str!("../../web/js/groups.js"),

@@ -86,6 +86,8 @@ pub struct Data {
     pub devices: Vec<Device>,
     pub groups: Vec<Group>,
     pub prompts: Vec<Prompt>,
+    /// Kode undangan yang dikumpulkan pemilik sendiri.
+    pub codes: Vec<String>,
     pub agents: Vec<Agent>,
     /// VPN global.
     pub network: Network,

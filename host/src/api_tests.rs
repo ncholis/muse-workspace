@@ -97,6 +97,10 @@ impl Engine for Fake {
         self.check()?;
         Ok(Quota { plan_used_percent: Some(40), updated_at_ms: 5, ..Default::default() })
     }
+    async fn invite(&self, _: &str) -> Result<Value, EngineError> {
+        self.check()?;
+        Ok(json!({ "code": "ABC1DE", "text": "Code: ABC1DE", "used": 2, "max": 30, "left": 28 }))
+    }
     async fn read(&self, _: &str) -> Result<Chat, EngineError> {
         self.check()?;
         let message = Message { id: "1".into(), role: "user".into(), text: "resep soto".into() };
@@ -572,6 +576,34 @@ async fn backup_round_trip_adds_accounts() {
     let set = c.app.engine.cookies_set.lock().unwrap();
     assert_eq!((json!(set[0].0), set[0].1[0].value.as_str()), (accounts[1]["id"].clone(), "rahasia-muse"));
     assert_ne!(accounts[1]["id"], json!(id));
+}
+
+#[tokio::test]
+async fn invite_is_read_and_login_is_noted() {
+    let c = Client::new().await;
+    let id = c.add("Kerja").await;
+    let path = format!("/api/accounts/{id}/invite");
+    assert_eq!(c.get(&path).await.json()["code"], "ABC1DE");
+    assert_eq!(c.get("/api/accounts/tidak-ada/invite").await.status, StatusCode::NOT_FOUND);
+    c.app.engine.broken.store(true, Ordering::SeqCst);
+    assert_ne!(c.get(&path).await.status, StatusCode::OK);
+    assert_eq!(c.get("/api/state").await.json()["accounts"][0]["logged_in"], true);
+    c.app.engine.expired.store(true, Ordering::SeqCst);
+    assert_ne!(c.get(&path).await.status, StatusCode::OK);
+    assert_eq!(c.get("/api/state").await.json()["accounts"][0]["logged_in"], false);
+}
+
+#[tokio::test]
+async fn own_codes_are_checked_and_kept() {
+    let c = Client::new().await;
+    let save = |codes: Value| c.call("PUT", "/api/codes", Some(json!({ "codes": codes })));
+    assert_eq!(save(json!(["ABC1DE", "XYZ-9", "ABC1DE"])).await.json()["codes"], json!(["ABC1DE", "XYZ-9"]));
+    for bad in ["abc", "ada spasi", "<b>kode</b>", ""] {
+        assert_eq!(save(json!([bad])).await.json()["error"], "kode_undangan_tidak_sah", "{bad}");
+    }
+    let many: Vec<_> = (0..1001).map(|i| format!("KODE{i}")).collect();
+    assert_eq!(save(json!(many)).await.json()["error"], "kode_terlalu_banyak");
+    assert_eq!(c.get("/api/state").await.json()["codes"], json!(["ABC1DE", "XYZ-9"]));
 }
 
 #[tokio::test]

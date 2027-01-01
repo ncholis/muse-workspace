@@ -533,11 +533,15 @@ async fn ready(lease: &Lease) -> Result<Value, EngineError> {
     Err(if check["loggedIn"] == false { EngineError::NeedsLogin } else { EngineError::PageChanged })
 }
 
-/// Memanggil `quota.js` sampai hasilnya siap.
 async fn read_quota(win: &WebviewWindow) -> Result<Value, EngineError> {
+    poll(win, include_str!("scripts/quota.js")).await
+}
+
+/// Memanggil skrip yang bekerja di latar belakang sampai hasilnya siap.
+async fn poll(win: &WebviewWindow, js: &str) -> Result<Value, EngineError> {
     for _ in 0..60 {
         if on_muse(win) {
-            if let Ok(value) = eval(win, include_str!("scripts/quota.js")).await {
+            if let Ok(value) = eval(win, js).await {
                 if value["pending"] == false {
                     return Ok(value);
                 }
@@ -709,6 +713,19 @@ impl Engine for MuseEngine {
             time::sleep(Duration::from_secs(2)).await;
         }
         Err(EngineError::PageChanged)
+    }
+
+    async fn invite(&self, id: &str) -> Result<Value, EngineError> {
+        let lease = self.lease(id).await?;
+        let mut value = poll(&lease.win, include_str!("scripts/invite.js")).await?;
+        if value["loggedIn"] == false {
+            return Err(EngineError::NeedsLogin);
+        }
+        if value["ok"] != true {
+            eprintln!("kode undangan belum terbaca: {}", value["error"]);
+            return Err(EngineError::PageChanged);
+        }
+        Ok(value["invite"].take())
     }
 
     async fn read(&self, id: &str) -> Result<Chat, EngineError> {

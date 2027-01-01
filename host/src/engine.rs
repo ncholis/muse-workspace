@@ -64,6 +64,8 @@ pub trait Engine: Send + Sync + 'static {
     /// Akun yang menunggu persetujuan pemilik selagi menjawab `group`.
     fn approvals(&self, group: &str) -> Vec<String>;
     fn quota(&self, id: &str) -> impl Future<Output = Reply<Quota>> + Send;
+    /// Kode undangan milik akun: `{code, text, used, max, left}`.
+    fn invite(&self, id: &str) -> impl Future<Output = Reply<serde_json::Value>> + Send;
     fn read(&self, id: &str) -> impl Future<Output = Reply<Chat>> + Send;
     fn send(&self, id: &str, text: &str) -> impl Future<Output = Reply<()>> + Send;
     /// Memakai jalur baru. Hanya jendela yang jalurnya berubah yang dimuat ulang, atau ditutup bila tidak bisa.

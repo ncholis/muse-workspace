@@ -91,7 +91,7 @@ function accountRow(a) {
   const quota = h('span', { className: 'quota ' + level },
     h('span', { className: 'sr', textContent: f ? (f.extra ? 'Sisa tambahan' : 'Sisa kuota') : 'Kuota belum terbaca' }),
     h('b', { textContent: value }));
-  const info = [q?.reset_text, q?.extra_value && 'Tambahan · ' + q.extra_value,
+  const info = [...usageLines(q),
     a.tags.map((t) => '#' + t).join(' '), q && 'Diperbarui ' + ago(q.updated_at_ms)].filter(Boolean);
   const main = h('button', { className: 'choose', onclick: () => {
     select(a.id, false);
@@ -147,7 +147,8 @@ function station(a, index) {
     h('div', { className: 'station-info' },
       h('div', { className: 'station-who' }, h('h3', { textContent: a.alias, title: a.alias }),
         h('span', { className: 'station-left', textContent: f ? f.left + '%' : '', title: f?.extra ? 'Sisa kuota tambahan' : 'Sisa kuota' }),
-        h('span', { className: 'station-state', textContent: label }), f ? h('span', { className: 'meta', textContent: f.extra ? 'kuota tambahan' : 'sisa kuota' }) : null),
+        h('span', { className: 'station-state', textContent: label }), f ? h('span', { className: 'meta', textContent: f.extra ? 'kuota tambahan' : 'sisa kuota' }) : null,
+        ...(a.logged_in ? usageLines(a.quota) : []).map((textContent) => h('span', { className: 'usage', textContent }))),
       h('div', { className: 'station-actions' },
         ...(request ? request.buttons.map((text, i) => h('button', {
           className: i ? '' : 'answer', textContent: text,
@@ -389,9 +390,11 @@ function editAccount(a) {
 /** Hanya menyalin kode dan membuka halaman asli. Menerima kodenya tetap diklik sendiri. */
 function redeem(a) {
   const code = field('Kode redeem', { required: true, maxLength: 200, autocomplete: 'off' });
+  const saved = h('datalist', { id: 'kode-saya' }, ...state.codes.map((value) => h('option', { value })));
+  code.input.setAttribute('list', saved.id);
   ask({
     title: `Redeem di ${a.alias}`, ok: 'Buka Muse',
-    body: [h('p', { textContent: 'Kode disalin, lalu halaman Muse akun ini dibuka. Tempel kodenya di menu redeem Muse dan terima sendiri.' }), ...code.nodes],
+    body: [h('p', { textContent: 'Kode disalin, lalu halaman Muse akun ini dibuka. Tempel kodenya di menu redeem Muse dan terima sendiri.' }), ...code.nodes, saved],
     submit: async () => {
       const text = code.input.value.trim();
       const copied = await navigator.clipboard?.writeText(text).then(() => true, () => false);

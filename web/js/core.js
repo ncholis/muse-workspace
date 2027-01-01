@@ -37,6 +37,8 @@ const ERRORS = {
   alamat_api_tidak_sah: 'Isi alamat API dan modelnya. Alamat harus https, kecuali yang berjalan di laptop ini.',
   model_tidak_sah: 'Nama model tidak sah.',
   kunci_rusak: 'Kunci API tidak bisa dibaca. Isi ulang kuncinya.',
+  kode_undangan_tidak_sah: 'Kode hanya boleh berisi huruf, angka, strip, dan garis bawah, 4 sampai 200 karakter.',
+  kode_terlalu_banyak: 'Daftar kode maksimal 1.000.',
   folder_tidak_ada: 'Folder itu tidak ditemukan.',
   grup_masih_menjawab: 'Grup masih menjawab pesan sebelumnya.',
   dipakai_grup: 'Akun ini sedang menjawab untuk grup. Tunggu sampai selesai.',
@@ -53,7 +55,7 @@ const ERRORS = {
   berkas_tidak_tersedia: 'Berkas belum bisa diambil dari Muse. Coba lagi.',
 };
 
-let state = { accounts: [], skills: [], devices: [], groups: [], prompts: [], agents: [], network: { enabled: false, kind: 'wireguard', country: 'US' }, account_networks: {}, mute: false, local: false };
+let state = { accounts: [], skills: [], devices: [], groups: [], prompts: [], codes: [], agents: [], network: { enabled: false, kind: 'wireguard', country: 'US' }, account_networks: {}, mute: false, local: false };
 let current = localStorage.getItem('akun');
 let tagFilter = null;
 /** Draf per akun, agar pesan tidak terkirim ke akun yang salah setelah berpindah. */
