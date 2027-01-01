@@ -371,7 +371,7 @@ pub fn router<E: Engine>(app: Arc<App<E>>) -> Router {
         .route("/skills/{id}/markdown", get(skill_markdown))
         .route("/devices/{id}", delete(remove_device))
         .route("/backup", post(make_backup))
-        .route("/restore", post(restore).layer(DefaultBodyLimit::max(32 * 1024 * 1024)))
+        .route("/restore", post(restore).layer(DefaultBodyLimit::max(128 * 1024 * 1024)))
         .fallback(|| async { Failure::not_found() })
         .layer(middleware::from_fn_with_state(app.clone(), require_device::<E>))
         .route("/pair", post(pair));
@@ -1688,7 +1688,13 @@ async fn make_backup<E: Engine>(State(app): Shared<E>, Json(body): Json<BackupBo
             Err(_) => missing += 1,
         }
     }
-    let file = Backup { accounts: data.accounts, skills: data.skills, prompts: data.prompts, cookies };
+    let file = Backup {
+        accounts: data.accounts,
+        skills: data.skills,
+        prompts: data.prompts,
+        groups: data.groups,
+        cookies,
+    };
     let bytes = blocking(move || backup::seal(&file, &body.passphrase)).await?;
     let headers = [
         ("content-type", "application/octet-stream".to_string()),
@@ -1712,22 +1718,52 @@ struct RestoreBody {
     file: String,
 }
 
-/// Menambahkan akun dengan ID baru; akun yang sudah ada tidak disentuh.
+/// Mengganti ID akun lama di grup dengan ID barunya. ID lain dibiarkan: pesan tanpa ID dianggap dari pemilik,
+/// dan daftar penerima yang kosong berarti semua.
+fn rename_members(group: &mut Group, ids: &HashMap<String, String>) {
+    let rename = |id: &mut String| {
+        if let Some(new) = ids.get(id) {
+            id.clone_from(new);
+        }
+    };
+    group.members.iter_mut().for_each(rename);
+    group.roles = std::mem::take(&mut group.roles)
+        .into_iter()
+        .map(|(id, role)| (ids.get(&id).cloned().unwrap_or(id), role))
+        .collect();
+    for m in &mut group.messages {
+        m.account_id.iter_mut().chain(&mut m.to).chain(&mut m.seen_by).for_each(rename);
+    }
+}
+
+/// Menambahkan akun dan grup dengan ID baru; yang sudah ada tidak disentuh.
 async fn restore<E: Engine>(State(app): Shared<E>, Json(body): Json<RestoreBody>) -> Outcome {
     let bytes = STANDARD.decode(&body.file).map_err(|_| Failure::bad("bukan_backup"))?;
     let file = blocking(move || backup::open(&bytes, &body.passphrase)).await?;
     let mut sessions = Vec::new();
     let mut accounts = file.accounts;
+    let mut ids = HashMap::new();
     for account in &mut accounts {
         let old = std::mem::replace(&mut account.id, new_id());
         account.logged_in = None;
         if let Some(cookies) = file.cookies.get(&old) {
             sessions.push((account.id.clone(), cookies.clone()));
         }
+        ids.insert(old, account.id.clone());
     }
-    let count = accounts.len();
+    let (count, group_count) = (accounts.len(), file.groups.len());
     app.update(|d| {
         d.accounts.extend(accounts);
+        // AI lain tidak ada di backup, jadi hanya tetap menjadi anggota bila masih terdaftar di laptop ini.
+        let known = members(d);
+        for mut group in file.groups {
+            group.id = new_id();
+            rename_members(&mut group, &ids);
+            group.members.retain(|id| known.contains(id));
+            group.roles.retain(|id, _| known.contains(id));
+            groups::close_unfinished(&mut group, "terputus");
+            d.groups.push(group);
+        }
         for mut skill in file.skills {
             if !d.skills.iter().any(|s| s.name == skill.name && s.content == skill.content) {
                 skill.id = new_id();
@@ -1746,7 +1782,7 @@ async fn restore<E: Engine>(State(app): Shared<E>, Json(body): Json<RestoreBody>
     for (id, cookies) in sessions {
         restored += usize::from(app.engine.set_cookies(&id, cookies).await.is_ok());
     }
-    Ok(Json(json!({ "accounts": count, "sessions": restored })))
+    Ok(Json(json!({ "accounts": count, "sessions": restored, "groups": group_count })))
 }
 
 async fn page(request: Request) -> Response {

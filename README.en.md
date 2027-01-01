@@ -119,7 +119,7 @@ The full list is in [CHANGELOG.md](CHANGELOG.md) (Indonesian).
 | Muse-only WireGuard | Yes | Experimental |
 | Proxy and per-account VPN selection | Yes | From beta12, one active route at a time |
 | VPN destination-country check | Yes | From beta12 |
-| Encrypted backup | Accounts, login sessions, skills, and prompts | Account names, tags, pins, groups, skills, and prompts |
+| Encrypted backup | Accounts, login sessions, groups, skills, and prompts | Account names, tags, pins, groups, skills, and prompts |
 | Restore login sessions from a backup | Yes | — Sign in again after restoring |
 
 </details>
@@ -306,7 +306,7 @@ Choosing attachments and signing in to other services are still done on the lapt
 ## Backup and privacy
 
 - **Save sessions.** On the laptop, choose **Settings → Create backup**. Use a password of at least 12 characters. Store the password and the `.mwb` file separately.
-- **Move to another laptop.** Choose **Settings → Restore**. The backup includes accounts, sessions, skills, and prompts. Groups, other AI configurations, and VPN settings need to be set up again.
+- **Move to another laptop.** Choose **Settings → Restore**. The backup includes accounts, sessions, groups with their chat history, skills, and prompts. Other AI configurations and VPN settings need to be set up again, then add the other AIs back to their groups. Backups from 0.7.0 or earlier do not contain groups.
 - **Protect your data.** Do not share the `.data` folder, connector codes, or VPN configuration files. When using other AIs in a group, text sent to that member is processed by the chosen service.
 - **Manage the network.** The global VPN is set in **Settings → Set up VPN** with a WireGuard file or a proxy. Through **⋯ → Set up VPN** on an account, one account can use its own VPN or be opened without a VPN. If a route fails or the destination country does not match, the app closes the Muse windows using that route. WebView2 connections to Microsoft and other AI services in groups remain outside this VPN. The VPN has been tested with various WireGuard providers, and video creation in Muse succeeded through it. Feature availability is still determined by Muse and can differ per account; check its terms of service.
 

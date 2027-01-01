@@ -339,7 +339,7 @@ $('restore').onclick = () => {
   const pass = field('Kata sandi backup', { type: 'password', required: true, autocomplete: 'off' });
   ask({
     title: 'Pulihkan backup', ok: 'Pulihkan',
-    body: [h('p', { textContent: 'Akun dari backup ditambahkan sebagai akun baru. Akun yang sudah ada tidak berubah.' }), ...file.nodes, ...pass.nodes],
+    body: [h('p', { textContent: 'Akun dan grup dari backup ditambahkan sebagai yang baru. Yang sudah ada tidak berubah. AI lain di grup perlu ditambahkan lagi.' }), ...file.nodes, ...pass.nodes],
     submit: async () => {
       const data = await new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -347,9 +347,9 @@ $('restore').onclick = () => {
         reader.onerror = () => reject(reader.error);
         reader.readAsDataURL(file.input.files[0]);
       });
-      const { accounts, sessions } = await api('POST', '/restore', { passphrase: pass.input.value, file: data });
+      const { accounts, sessions, groups } = await api('POST', '/restore', { passphrase: pass.input.value, file: data });
       await load();
-      toast(`${accounts} akun dipulihkan, ${sessions} dengan sesi login.`);
+      toast(`${accounts} akun dipulihkan, ${sessions} dengan sesi login. ${groups} grup dipulihkan.`);
     },
   });
 };

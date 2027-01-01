@@ -11,7 +11,7 @@ use http_body_util::BodyExt;
 use muse_core::{
     alert::Alert,
     backup::SavedCookie,
-    model::{Quota, Task},
+    model::{GroupMessage, Quota, ReplyStatus, Task},
 };
 use serde_json::{json, Value};
 use std::{
@@ -563,12 +563,82 @@ async fn backup_round_trip_adds_accounts() {
 
     let right = json!({ "passphrase": "kata sandi panjang", "file": file });
     let reply = c.post("/api/restore", right).await;
-    assert_eq!((reply.status, reply.json()), (StatusCode::OK, json!({ "accounts": 1, "sessions": 1 })));
+    assert_eq!(
+        (reply.status, reply.json()),
+        (StatusCode::OK, json!({ "accounts": 1, "sessions": 1, "groups": 0 }))
+    );
     let accounts = c.get("/api/state").await.json()["accounts"].clone();
     assert_eq!(accounts.as_array().unwrap().len(), 2);
     let set = c.app.engine.cookies_set.lock().unwrap();
     assert_eq!((json!(set[0].0), set[0].1[0].value.as_str()), (accounts[1]["id"].clone(), "rahasia-muse"));
     assert_ne!(accounts[1]["id"], json!(id));
+}
+
+#[tokio::test]
+async fn restored_groups_point_to_the_new_accounts() {
+    use base64::{engine::general_purpose::STANDARD, Engine as _};
+    let c = Client::new().await;
+    let (id, [kerja, riset]) = group(&c, "parallel").await;
+    c.app
+        .update(|d| {
+            d.agents.push(Agent {
+                id: "ai".into(),
+                sealed_key: "kunci-tersegel".into(),
+                ..Default::default()
+            });
+            let g = &mut d.groups[0];
+            g.members.push("ai".into());
+            g.roles = [(riset.clone(), "Penguji".to_string()), ("ai".into(), "Juru tulis".into())].into();
+            g.messages = vec![
+                GroupMessage {
+                    id: "1".into(),
+                    text: "Halo?".into(),
+                    status: ReplyStatus::Done,
+                    to: vec![riset.clone(), "ai".into()],
+                    seen_by: vec![kerja.clone()],
+                    ..Default::default()
+                },
+                GroupMessage { id: "2".into(), account_id: Some(riset.clone()), ..Default::default() },
+                GroupMessage {
+                    id: "3".into(),
+                    account_id: Some("ai".into()),
+                    status: ReplyStatus::Done,
+                    ..Default::default()
+                },
+            ];
+            Ok(())
+        })
+        .unwrap();
+    let original = c.app.data.lock().unwrap().groups[0].clone();
+    let pass = "kata sandi panjang";
+    let file = STANDARD.encode(&c.post("/api/backup", json!({ "passphrase": pass })).await.bytes);
+    let body = json!({ "passphrase": pass, "file": file });
+
+    // Laptop baru: AI lain belum ada di sana.
+    let fresh = Client::new().await;
+    assert_eq!(fresh.post("/api/restore", body.clone()).await.json()["groups"], 1);
+    {
+        let data = fresh.app.data.lock().unwrap();
+        let ids: Vec<_> = data.accounts.iter().map(|a| a.id.clone()).collect();
+        let g = &data.groups[0];
+        assert!(data.agents.is_empty() && g.id != id && !ids.contains(&kerja) && !ids.contains(&riset));
+        assert_eq!((g.name.as_str(), &g.members), ("Tim", &ids));
+        assert_eq!(g.roles, [(ids[1].clone(), "Penguji".to_string())].into());
+        assert_eq!(g.messages[0].account_id, None);
+        assert_eq!(g.messages[0].to, [ids[1].clone(), "ai".into()]);
+        assert_eq!(g.messages[0].seen_by, [ids[0].clone()]);
+        assert_eq!(g.messages[1].account_id.as_ref(), Some(&ids[1]));
+        // Balasan yang belum selesai saat dicadangkan tidak boleh terus menunggu.
+        assert_eq!(g.messages[1].error.as_deref(), Some("terputus"));
+        // Jawaban AI lain tidak boleh berubah menjadi pesan pemilik.
+        assert_eq!(g.messages[2].account_id.as_deref(), Some("ai"));
+    }
+
+    // Laptop yang sama: grup lama tidak berubah, dan AI yang masih terdaftar tetap menjadi anggota.
+    c.post("/api/restore", body).await;
+    let data = c.app.data.lock().unwrap();
+    assert_eq!((data.groups.len(), &data.groups[0]), (2, &original));
+    assert_eq!(data.groups[1].members, [&data.accounts[2].id, &data.accounts[3].id, "ai"]);
 }
 
 #[tokio::test]

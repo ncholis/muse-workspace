@@ -1,5 +1,5 @@
 use crate::{
-    model::{Account, Prompt, Skill},
+    model::{Account, Group, Prompt, Skill},
     random,
 };
 use aes_gcm::{aead::Aead, Aes256Gcm, KeyInit, Nonce};
@@ -33,6 +33,9 @@ pub struct Backup {
     /// Tidak ada di backup lama.
     #[serde(default)]
     pub prompts: Vec<Prompt>,
+    /// Tidak ada di backup lama.
+    #[serde(default)]
+    pub groups: Vec<Group>,
     /// Kuncinya ID akun.
     pub cookies: BTreeMap<String, Vec<SavedCookie>>,
 }
@@ -99,6 +102,12 @@ mod tests {
         let bytes = seal(&sample(), PASS).unwrap();
         assert!(!bytes.windows(14).any(|w| w == b"rahasia-sekali"));
         assert_eq!(open(&bytes, PASS).unwrap(), sample());
+    }
+
+    #[test]
+    fn old_backup_without_groups_opens() {
+        let old: Backup = serde_json::from_str(r#"{"accounts":[],"skills":[],"cookies":{}}"#).unwrap();
+        assert_eq!(old, Backup::default());
     }
 
     #[test]

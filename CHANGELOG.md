@@ -4,6 +4,8 @@ Semua perubahan penting Muse Workspace dicatat di sini. Susunannya mengikuti [Ke
 
 ## Belum dirilis
 
+- Windows: backup kini menyertakan grup beserta isi obrolannya, dan memulihkannya dengan akun yang baru. AI lain dan pengaturan VPN tetap tidak ikut, jadi AI lain perlu ditambahkan lagi ke grupnya. Backup lama tetap bisa dipulihkan.
+
 ## Android 0.1.0-beta12 - 2026-12-27
 
 - Grup kini bisa dihapus lewat **Grup → Atur → Hapus grup**. Akun anggota dan percakapan di Muse tidak ikut terhapus.
