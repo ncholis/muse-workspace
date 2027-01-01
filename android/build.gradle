@@ -33,7 +33,7 @@ android {
 
 tasks.register('copyScripts', Sync) {
     from('../host/src/scripts') {
-        include 'quota.js', 'read_chat.js', 'send.js', 'submit.js', 'main_chat.js', 'tasks.js', 'network_activity.js', 'peers.js', 'peer_chat.js', 'avatar.js', 'actions.js', 'attach.js', 'connect.js', 'approve.js', 'glance.js'
+        include 'quota.js', 'read_chat.js', 'send.js', 'submit.js', 'main_chat.js', 'tasks.js', 'network_activity.js', 'peers.js', 'peer_chat.js', 'avatar.js', 'actions.js', 'attach.js', 'connect.js', 'approve.js', 'glance.js', 'invite.js'
     }
     from '../produk.json'
     from '../CHANGELOG.md'

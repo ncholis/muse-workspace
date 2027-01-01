@@ -81,6 +81,8 @@ Daftar lengkap ada di [CHANGELOG.md](CHANGELOG.md).
 | Beberapa akun dengan sesi terpisah | Ya | Perlu WebView yang mendukung beberapa profil |
 | Cari akun, filter, tag, dan sematan | Ya | Pencarian dan filter muncul saat ada beberapa akun |
 | Sisa kuota dan pemilihan akun terbaik | Ya | Ya |
+| Persentase terpakai dan sisa token tambahan | Setelah 0.8.0 | Setelah beta12 |
+| Kumpulkan, salin, dan ekspor kode undangan | Setelah 0.8.0 | Setelah beta12 |
 | Balasan terakhir dan status menulis di daftar akun | Ya | Ya |
 | Tombol persetujuan Muse di daftar akun | Ya | Ya |
 | Jendela kecil untuk satu akun | Selalu di atas, bisa mengetik | Hanya untuk melihat |

@@ -32,7 +32,7 @@ internal fun SharedPreferences.Editor.removeGroup(key: String): SharedPreference
 
 internal fun SharedPreferences.Editor.forgetAccount(id: String): SharedPreferences.Editor {
     remove(id)
-    for (field in listOf("tags", "pin", "quota", "extra", "reset", "time", "stale", "unread", "avatar", "route")) remove("$field-$id")
+    for (field in listOf("tags", "pin", "quota", "extra", "tokens", "reset", "time", "stale", "unread", "avatar", "route")) remove("$field-$id")
     return this
 }
 

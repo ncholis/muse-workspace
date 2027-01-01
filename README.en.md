@@ -81,6 +81,8 @@ The full list is in [CHANGELOG.md](CHANGELOG.md) (Indonesian).
 | Multiple accounts with separate sessions | Yes | Requires a WebView that supports multiple profiles |
 | Account search, filters, tags, and pins | Yes | Search and filters appear when there are multiple accounts |
 | Remaining quota and best-account selection | Yes | Yes |
+| Percentage used and extra tokens left | After 0.8.0 | After beta12 |
+| Collect, copy, and export invite codes | After 0.8.0 | After beta12 |
 | Latest reply and typing status in the account list | Yes | Yes |
 | Muse approval buttons in the account list | Yes | Yes |
 | Small window for one account | Always on top, typing supported | View only |

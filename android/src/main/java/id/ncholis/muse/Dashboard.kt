@@ -36,7 +36,7 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 data class Account(val id: String, val name: String, val tags: String, val pinned: Boolean,
-                   val quota: String, val extra: Int, val reset: String, val time: Long, val stale: Boolean = false) {
+                   val quota: String, val extra: Int, val reset: String, val time: Long, val stale: Boolean = false, val tokens: String = "") {
     val percent = if (quota == "Tanpa batas") 100 else quota.removePrefix("Sisa ").removeSuffix("%")
         .toIntOrNull()?.takeIf { it in 0..100 }
     val login = quota == "Perlu masuk"
@@ -51,8 +51,11 @@ fun bestAccount(accounts: List<Account>): Account? {
 fun SharedPreferences.account(id: String) = Account(
     id, getString(id, "").orEmpty(), getString("tags-$id", "").orEmpty(),
     getBoolean("pin-$id", false), getString("quota-$id", "Belum diperiksa").orEmpty(),
-    getInt("extra-$id", -1), getString("reset-$id", "").orEmpty(), getLong("time-$id", 0), getBoolean("stale-$id", false)
+    getInt("extra-$id", -1), getString("reset-$id", "").orEmpty(), getLong("time-$id", 0), getBoolean("stale-$id", false),
+    getString("tokens-$id", "").orEmpty()
 )
+
+private fun connected(accounts: List<Account>) = accounts.filter { it.percent != null }
 
 @Composable
 fun ColumnScope.Dashboard(ids: List<String>, prefs: SharedPreferences, multi: Boolean,
@@ -85,6 +88,8 @@ fun ColumnScope.Dashboard(ids: List<String>, prefs: SharedPreferences, multi: Bo
     var queue by remember { mutableStateOf(emptyList<String>()) }
     var failed by remember { mutableIntStateOf(0) }
     var routing by remember { mutableStateOf<Account?>(null) }
+    var codes by remember { mutableStateOf(false) }
+    if (codes) CodesDialog(connected(usable), prefs) { codes = false }
     routing?.let { a -> RouteDialog(a.id, a.name) { routing = null; revision++ } }
     val updating = queue.firstOrNull()
     if (updating != null) key(updating) {
@@ -133,7 +138,7 @@ fun ColumnScope.Dashboard(ids: List<String>, prefs: SharedPreferences, multi: Bo
             }
         }
     }
-    val connected = usable.filter { it.percent != null }
+    val connected = connected(usable)
     // Isi tab naik sambil muncul setiap kali tab berganti.
     val enter = remember(tab) { Animatable(0f) }
     LaunchedEffect(enter) { enter.animateTo(1f, tween(260, easing = EaseOut)) }
@@ -167,6 +172,7 @@ fun ColumnScope.Dashboard(ids: List<String>, prefs: SharedPreferences, multi: Bo
         Row(Modifier.padding(horizontal = 18.dp), verticalAlignment = Alignment.CenterVertically) {
             Text("Akun", style = t.headlineSmall)
             Text("  " + ids.size, Modifier.weight(1f), color = c.onSurfaceVariant)
+            TextButton({ queue = emptyList(); codes = true }) { Text("Kode") }
             if (usable.isNotEmpty()) IconButton(onClick = {
                 if (queue.isEmpty()) {
                     failed = 0
@@ -454,12 +460,13 @@ private fun AccountRow(a: Account, expanded: Boolean, enabled: Boolean, updating
                     a.login -> "Masuk ke Muse untuk melihat kuota."
                     a.quota == "Tanpa batas" -> "Kuota tanpa batas"
                     percent == null -> "Sisa kuota belum tersedia."
-                    else -> "Sisa kuota paket $percent%"
+                    else -> "Terpakai ${100 - percent}% dari kuota paket"
                 })
                 if (a.stale) add("Pembaruan terakhir gagal.")
                 if (a.tags.isNotBlank()) add(a.tags)
                 if (a.reset.isNotBlank() && a.reset != "null") add(a.reset)
-                if (a.extra in 0..100) add("Sisa kuota tambahan ${100 - a.extra}%")
+                if (a.tokens.isNotEmpty()) add(a.tokens)
+                else if (a.extra in 0..100) add("Sisa kuota tambahan ${100 - a.extra}%")
                 if (a.time > 0) add("Diperbarui " + DateUtils.formatDateTime(LocalContext.current, a.time,
                     DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME))
             }

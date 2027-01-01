@@ -13,6 +13,7 @@ test('kode dikenali dari daftar, koma, dan teks ajakan utuh', () => {
   const invite = "Check out Muse, your personal AI agent. Redeem my code in Settings within 48 hours of joining.\n\nCode: GHI3JK\nhttps://muse.ai/join";
   assert.deepEqual(call('parseCodes', 'ABC1DE\r\nabc1de\nABC1DE\n\nXYZ9AB, QRS2TU'), { codes: ['ABC1DE', 'abc1de', 'XYZ9AB', 'QRS2TU'], skipped: 0 });
   assert.deepEqual(call('parseCodes', invite), { codes: ['GHI3JK'], skipped: 2 });
+  assert.deepEqual(call('parseCodes', ',;'), { codes: [], skipped: 1 });
   assert.deepEqual(call('parseCodes', 'ini bukan kode\n<b>x</b>'), { codes: [], skipped: 2 });
 });
 

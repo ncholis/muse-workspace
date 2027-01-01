@@ -411,7 +411,8 @@ class Session(private val context: Context, internal val profile: String, val sa
                 val prefs = context.getSharedPreferences("workspace", Context.MODE_PRIVATE)
                 if (quota.optBoolean("ok")) prefs.edit()
                     .putString("reset-$profile", quota.optString("resetText", ""))
-                    .putInt("extra-$profile", quota.optInt("extraUsedPercent", -1)).apply()
+                    .putInt("extra-$profile", quota.optInt("extraUsedPercent", -1))
+                    .putString("tokens-$profile", tokensLeft(quota.optString("extraValue", ""))).apply()
                 saveQuota(when {
                     !quota.optBoolean("ok") -> "Kuota belum terbaca"
                     !login -> "Perlu masuk"
@@ -422,6 +423,17 @@ class Session(private val context: Context, internal val profile: String, val sa
                 nextQuota = now + if (login) 60000 else 8000
             }
         }
+    }
+
+    /** Kode undangan akun ini, atau null bila belum masuk atau tidak terbaca. */
+    internal suspend fun invite(): JSONObject? = withTimeoutOrNull(30000) {
+        while (!loaded) delay(500)
+        var data = runScript(script("invite"))
+        while (data == null || data.optBoolean("pending")) {
+            delay(500)
+            data = runScript(script("invite"))
+        }
+        data.optJSONObject("invite")
     }
 
     suspend fun tasks(): List<Scheduled>? = withTimeoutOrNull(35000) {

@@ -11,7 +11,7 @@ function parseCodes(text) {
     const label = /\b(?:code|kode)\s*:\s*([A-Za-z0-9_-]+)/i.exec(line)?.[1];
     const words = label ? [label] : line.split(/[,;\s]+/).filter(Boolean);
     const plausible = (w) => /^[A-Za-z0-9_-]{4,200}$/.test(w) && (words.length === 1 || !/[a-z]/.test(w));
-    if (words.every(plausible)) words.forEach((w) => codes.add(w));
+    if (words.length && words.every(plausible)) words.forEach((w) => codes.add(w));
     else skipped++;
   }
   return { codes: [...codes], skipped };
