@@ -339,7 +339,7 @@ $('restore').onclick = () => {
   const pass = field('Kata sandi backup', { type: 'password', required: true, autocomplete: 'off' });
   ask({
     title: 'Pulihkan backup', ok: 'Pulihkan',
-    body: [h('p', { textContent: 'Akun dan grup dari backup ditambahkan sebagai yang baru. Yang sudah ada tidak berubah. AI lain di grup perlu ditambahkan lagi.' }), ...file.nodes, ...pass.nodes],
+    body: [h('p', { textContent: 'Pilih backup Windows, atau berkas Pindahkan ke Windows dari aplikasi Android. Isinya ditambahkan sebagai yang baru. Yang sudah ada tidak berubah. AI lain di grup perlu ditambahkan lagi.' }), ...file.nodes, ...pass.nodes],
     submit: async () => {
       const data = await new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -347,9 +347,15 @@ $('restore').onclick = () => {
         reader.onerror = () => reject(reader.error);
         reader.readAsDataURL(file.input.files[0]);
       });
+      const before = new Set(state.accounts.map((a) => a.id));
       const { accounts, sessions, groups } = await api('POST', '/restore', { passphrase: pass.input.value, file: data });
       await load();
       toast(`${accounts} akun dipulihkan, ${sessions} dengan sesi login. ${groups} grup dipulihkan.`);
+      // Status login akun baru belum diketahui sampai halamannya dibaca.
+      if (sessions) guard(async () => {
+        const failed = await refreshMany(state.accounts.filter((a) => !before.has(a.id)));
+        toast(failed.length ? `Perlu login ulang: ${failed.join(', ')}.` : 'Semua akun yang dipulihkan sudah login.');
+      })();
     },
   });
 };

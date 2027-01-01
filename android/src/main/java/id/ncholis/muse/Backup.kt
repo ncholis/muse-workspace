@@ -86,6 +86,7 @@ fun Backup(prefs: SharedPreferences, refreshed: () -> Unit) {
         OutlinedButton({ save.launch("Muse-Android.mwb") }, enabled = !busy) { Text("Cadangkan") }
         TextButton({ pick.launch(arrayOf("*/*")) }, enabled = !busy) { Text("Pulihkan") }
     }
+    MoveToWindows(prefs)
     if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
     if (status.isNotEmpty()) Text(status, Modifier.padding(bottom = 12.dp), style = MaterialTheme.typography.bodyMedium)
     exporting?.let { write ->

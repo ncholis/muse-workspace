@@ -5,6 +5,8 @@ Semua perubahan penting Muse Workspace dicatat di sini. Susunannya mengikuti [Ke
 ## Belum dirilis
 
 - **Kode undangan** (Windows dan Android): ambil kode undangan dari semua akun yang login sekaligus, tambahkan kode sendiri lewat tempelan atau berkas `.txt`, lalu centang yang mau disalin atau diekspor ke CSV. **Salin ajakan** menyalin teks ajakan dari Muse. Kode tetap ditukar sendiri di Muse.
+- **Pindahkan ke Windows** (Android, uji coba): pilih akun di **Setelan → Cadangan**, lalu pulihkan berkasnya di Windows lewat **Pengaturan → Pulihkan** beserta sesi loginnya. Berkasnya terenkripsi, tetapi tetap setara dengan akses ke akun itu. VPN dan proxy tidak ikut.
+- Windows: status login akun langsung diperiksa setelah pemulihan.
 - Pemakaian kuota di kartu akun: persentase terpakai, waktu reset, dan sisa token tambahan. Di Android ada di **Detail kuota**.
 
 ## [0.8.0] - 2027-01-01

@@ -11,6 +11,8 @@ pub const MIN_PASSPHRASE: usize = 12;
 
 // Susunan file: MAGIC, salt 16 byte, nonce 12 byte, ciphertext.
 const MAGIC: &[u8; 5] = b"MWB1\n";
+/// Buatan aplikasi Android. Susunannya sama, tetapi kuncinya PBKDF2 karena Android tidak menyediakan Argon2.
+const ANDROID_MAGIC: &[u8; 5] = b"MWB2\n";
 const SALT_END: usize = MAGIC.len() + 16;
 const NONCE_END: usize = SALT_END + 12;
 
@@ -62,6 +64,12 @@ pub fn seal(backup: &Backup, pass: &str) -> Result<Vec<u8>, BackupError> {
     Ok([MAGIC.as_slice(), &salt, &nonce, &sealed].concat())
 }
 
+/// PBKDF2-HMAC-SHA256, sama dengan `sealMove` di aplikasi Android.
+fn android_cipher(pass: &str, salt: &[u8]) -> Aes256Gcm {
+    let key: [u8; 32] = pbkdf2::pbkdf2_hmac_array::<sha2::Sha256, 32>(pass.as_bytes(), salt, 600_000);
+    Aes256Gcm::new(&key.into())
+}
+
 /// Argon2id 64 MiB, 3 iterasi, 1 jalur.
 fn cipher(pass: &str, salt: &[u8]) -> Aes256Gcm {
     let params = Params::new(64 * 1024, 3, 1, Some(32)).expect("parameter Argon2 tetap dan sah");
@@ -73,10 +81,13 @@ fn cipher(pass: &str, salt: &[u8]) -> Aes256Gcm {
 }
 
 pub fn open(bytes: &[u8], pass: &str) -> Result<Backup, BackupError> {
-    if !bytes.starts_with(MAGIC) || bytes.len() < NONCE_END {
+    let android = bytes.starts_with(ANDROID_MAGIC);
+    if !(android || bytes.starts_with(MAGIC)) || bytes.len() < NONCE_END {
         return Err(BackupError::BadFormat);
     }
-    let plain = cipher(pass, &bytes[MAGIC.len()..SALT_END])
+    let salt = &bytes[MAGIC.len()..SALT_END];
+    let cipher = if android { android_cipher(pass, salt) } else { cipher(pass, salt) };
+    let plain = cipher
         .decrypt(Nonce::from_slice(&bytes[SALT_END..NONCE_END]), &bytes[NONCE_END..])
         .map_err(|_| BackupError::WrongPassphrase)?;
     serde_json::from_slice(&plain).map_err(|_| BackupError::BadFormat)
@@ -108,6 +119,16 @@ mod tests {
     fn old_backup_without_groups_opens() {
         let old: Backup = serde_json::from_str(r#"{"accounts":[],"skills":[],"cookies":{}}"#).unwrap();
         assert_eq!(old, Backup::default());
+    }
+
+    #[test]
+    fn android_file_opens() {
+        let file = include_bytes!("../testdata/pindah-android.mwb");
+        let expected: Backup = serde_json::from_str(include_str!("../testdata/pindah-android.json")).unwrap();
+        assert_eq!(open(file, "kata sandi é panjang").unwrap(), expected);
+        assert_eq!(expected.cookies["a1"][0].expires, Some(1_893_456_000));
+        assert_eq!(open(file, "kata sandi lainnya"), Err(BackupError::WrongPassphrase));
+        assert_eq!(open(&file[..20], PASS), Err(BackupError::BadFormat));
     }
 
     #[test]

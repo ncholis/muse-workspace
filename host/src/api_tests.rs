@@ -607,6 +607,20 @@ async fn own_codes_are_checked_and_kept() {
 }
 
 #[tokio::test]
+async fn android_move_file_restores_the_session() {
+    use base64::{engine::general_purpose::STANDARD, Engine as _};
+    let c = Client::new().await;
+    let file = STANDARD.encode(include_bytes!("../../core/testdata/pindah-android.mwb"));
+    let body = json!({ "passphrase": "kata sandi é panjang", "file": file });
+    let reply = c.post("/api/restore", body).await;
+    assert_eq!(reply.json(), json!({ "accounts": 1, "sessions": 1, "groups": 0 }));
+    let account = c.app.data.lock().unwrap().accounts[0].clone();
+    assert_eq!((account.alias.as_str(), account.pinned, account.logged_in), ("Kérja 😀", true, None));
+    let set = c.app.engine.cookies_set.lock().unwrap();
+    assert_eq!((&set[0].0, set[0].1[0].value.as_str()), (&account.id, "rahasia=1"));
+}
+
+#[tokio::test]
 async fn restored_groups_point_to_the_new_accounts() {
     use base64::{engine::general_purpose::STANDARD, Engine as _};
     let c = Client::new().await;
