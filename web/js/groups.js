@@ -130,7 +130,7 @@ function groupCard(team) {
   return h('li', {}, h('button', { type: 'button', onclick: () => openGroup(team.id) },
     h('span', { className: 'team-faces ' + room }, ...faces, extra > 0 ? h('span', { className: 'more-faces', textContent: '+' + extra }) : null),
     h('b', { textContent: team.name }),
-    h('span', { className: 'team-names', textContent: `${names[0]} memimpin ${names.slice(1, 4).join(', ')}${names.length > 4 ? ` dan ${names.length - 4} lagi` : ''}` }),
+    h('span', { className: 'team-names', textContent: !names.length ? 'Belum ada anggota' : `${names[0]} memimpin ${names.slice(1, 4).join(', ')}${names.length > 4 ? ` dan ${names.length - 4} lagi` : ''}` }),
     h('span', { className: 'meta', textContent: `${label}. ${description}` })));
 }
 
