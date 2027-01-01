@@ -91,6 +91,7 @@ function openCodes() {
     if (!ready.length) fail('Belum ada akun yang login.');
     const failed = [];
     const empty = [];
+    const spent = [];
     fetchAll.disabled = true;
     try {
       for (const [i, a] of ready.entries()) {
@@ -99,7 +100,8 @@ function openCodes() {
         try {
           const found = await api('GET', `/accounts/${a.id}/invite`);
           invites.set(a.id, found);
-          if (!found.code) empty.push(a.alias);
+          // Muse menyembunyikan kode yang jatahnya habis.
+          if (!found.code) (found.left === 0 ? spent : empty).push(a.alias);
           else if (found.left !== 0) picked.add(found.code);
         } catch (e) {
           if (e.code === 'putus' || e.code === 'belum_terhubung') throw e;
@@ -108,7 +110,8 @@ function openCodes() {
         draw();
       }
       status.textContent = [`${ready.length - failed.length} dari ${ready.length} akun terbaca.`,
-        failed.length && `Gagal: ${failed.join(', ')}.`, empty.length && `Belum punya kode: ${empty.join(', ')}.`].filter(Boolean).join(' ');
+        failed.length && `Gagal: ${failed.join(', ')}.`, spent.length && `Undangan habis: ${spent.join(', ')}.`,
+        empty.length && `Belum punya kode: ${empty.join(', ')}.`].filter(Boolean).join(' ');
     } finally { fetchAll.disabled = false; }
   }) });
   file.onchange = () => attempt(async () => {

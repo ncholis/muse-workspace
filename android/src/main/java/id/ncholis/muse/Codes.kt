@@ -81,6 +81,7 @@ fun CodesDialog(accounts: List<Account>, prefs: SharedPreferences, close: () -> 
     var queue by remember { mutableStateOf(emptyList<Account>()) }
     var failed by remember { mutableStateOf(emptyList<String>()) }
     var empty by remember { mutableStateOf(emptyList<String>()) }
+    var spent by remember { mutableStateOf(emptyList<String>()) }
     var typed by remember { mutableStateOf("") }
     var status by remember { mutableStateOf("") }
     val mine = accounts.mapNotNull { found[it.id] }
@@ -109,6 +110,7 @@ fun CodesDialog(accounts: List<Account>, prefs: SharedPreferences, close: () -> 
         queue = queue.filter { it !in done }
         if (queue.isEmpty()) status = listOfNotNull("${accounts.size - failed.size} dari ${accounts.size} akun terbaca.",
             failed.takeIf { it.isNotEmpty() }?.let { "Gagal: ${it.joinToString()}." },
+            spent.takeIf { it.isNotEmpty() }?.let { "Undangan habis: ${it.joinToString()}." },
             empty.takeIf { it.isNotEmpty() }?.let { "Belum punya kode: ${it.joinToString()}." }).joinToString(" ")
     }
     val import = rememberLauncherForActivityResult(OpenDocument()) { uri ->
@@ -158,6 +160,7 @@ fun CodesDialog(accounts: List<Account>, prefs: SharedPreferences, close: () -> 
                 if (queue.isNotEmpty()) { queue = emptyList(); status = "Dihentikan." } else {
                     failed = emptyList()
                     empty = emptyList()
+                    spent = emptyList()
                     queue = byRoute(accounts, Routes.active) { Routes.effective(it.id) }
                 }
             }, enabled = accounts.isNotEmpty()) { Text(if (queue.isEmpty()) "Ambil dari semua akun" else "Hentikan") }
@@ -173,6 +176,8 @@ fun CodesDialog(accounts: List<Account>, prefs: SharedPreferences, close: () -> 
                     }) { code ->
                         when {
                             code == null -> failed = failed + a.name
+                            // Muse menyembunyikan kode yang jatahnya habis.
+                            code.code.isEmpty() && code.left == 0 -> spent = spent + a.name
                             code.code.isEmpty() -> empty = empty + a.name
                             else -> {
                                 found[a.id] = code
