@@ -19,6 +19,8 @@ Terima kasih sudah tertarik membantu muse-workspace.
    cargo fmt --all --check
    cargo clippy --workspace --all-targets -- -D warnings
    cargo test --workspace
+   node --test host/tests/*.test.js
+   ./android/gradlew -p android testBetaUnitTest
    ```
 
 5. Tulis commit dengan format [Conventional Commits](https://www.conventionalcommits.org), misalnya `fix: pertahankan kuota lama saat gagal dibaca`.
