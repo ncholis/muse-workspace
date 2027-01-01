@@ -81,8 +81,9 @@ Daftar lengkap ada di [CHANGELOG.md](CHANGELOG.md).
 | Beberapa akun dengan sesi terpisah | Ya | Perlu WebView yang mendukung beberapa profil |
 | Cari akun, filter, tag, dan sematan | Ya | Pencarian dan filter muncul saat ada beberapa akun |
 | Sisa kuota dan pemilihan akun terbaik | Ya | Ya |
-| Persentase terpakai dan sisa token tambahan | Setelah 0.8.0 | Setelah beta12 |
-| Kumpulkan, salin, dan ekspor kode undangan | Setelah 0.8.0 | Setelah beta12 |
+| Persentase terpakai dan sisa token tambahan | Mulai 0.9.0 | Mulai beta13 |
+| Kumpulkan, salin, dan ekspor kode undangan | Mulai 0.9.0 | Mulai beta13 |
+| Salin akun Android beserta sesinya ke Windows | Terima, mulai 0.9.0 | Kirim, mulai beta13 |
 | Balasan terakhir dan status menulis di daftar akun | Ya | Ya |
 | Tombol persetujuan Muse di daftar akun | Ya | Ya |
 | Jendela kecil untuk satu akun | Selalu di atas, bisa mengetik | Hanya untuk melihat |
@@ -286,6 +287,11 @@ Sesi dan prompt Windows tidak disalin. Untuk keluar, gunakan menu Muse. Menghapu
 1. Masuk ke **Setelan → Cadangkan**, pilih lokasi berkas, lalu tetapkan kata sandi minimal 10 karakter. Simpan kata sandi secara terpisah karena aplikasi tidak dapat meresetnya.
 2. Cadangan Android terenkripsi berisi nama akun, tag, sematan, grup, skill dan prompt. Sesi login, draf, riwayat dan lampiran tidak ikut. Format ini khusus Android dengan batas sekitar 8 MB. Cadangan Windows memakai format lain.
 3. Di HP tujuan, pilih **Pulihkan**, buka berkas, masukkan kata sandi, dan periksa jumlah data yang akan ditambahkan. Ketuk **Tambahkan**. Nama yang sudah ada dilewati. Grup hanya dipulihkan jika semua anggotanya merupakan profil baru. Masuk kembali ke setiap akun baru.
+
+**Salin akun ke Windows** (mulai beta13 dan Windows 0.9.0). Masuk ke **Setelan → Salin ke Windows**, centang akunnya, dan tetapkan kata sandi minimal 12 karakter. Salin berkasnya ke laptop lewat USB, lalu buka **Pengaturan → Pulihkan** di Windows. Akun di HP tetap ada. VPN dan proxy tidak ikut, jadi atur jalurnya di Windows lebih dulu.
+
+> [!WARNING]
+> Berkas itu membawa sesi login. Siapa pun yang punya berkas dan kata sandinya bisa masuk ke akun tersebut. Jangan kirim lewat chat, dan hapus setelah dipulihkan. Logout di satu perangkat bisa ikut mengeluarkan perangkat lain.
 
 Untuk menyalin teks, pilih **⋮ → Ekspor** di chat atau **Ekspor** di ruang grup. Berkas Markdown tidak dienkripsi. Chat memuat hingga 80 pesan terakhir yang tersedia dan grup hanya menyertakan hasil selama ruang itu terbuka. Periksa jumlah pesan sebelum mengandalkan hasil ekspor.
 

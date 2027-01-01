@@ -339,7 +339,7 @@ $('restore').onclick = () => {
   const pass = field('Kata sandi backup', { type: 'password', required: true, autocomplete: 'off' });
   ask({
     title: 'Pulihkan backup', ok: 'Pulihkan',
-    body: [h('p', { textContent: 'Pilih backup Windows, atau berkas Pindahkan ke Windows dari aplikasi Android. Isinya ditambahkan sebagai yang baru. Yang sudah ada tidak berubah. AI lain di grup perlu ditambahkan lagi.' }), ...file.nodes, ...pass.nodes],
+    body: [h('p', { textContent: 'Pilih backup Windows, atau berkas Salin ke Windows dari aplikasi Android. Isinya ditambahkan sebagai yang baru. Yang sudah ada tidak berubah. AI lain di grup perlu ditambahkan lagi.' }), ...file.nodes, ...pass.nodes],
     submit: async () => {
       const data = await new Promise((resolve, reject) => {
         const reader = new FileReader();

@@ -31,7 +31,7 @@ import javax.crypto.spec.GCMParameterSpec
 import javax.crypto.spec.PBEKeySpec
 import javax.crypto.spec.SecretKeySpec
 
-/** Berkas pindah ke Windows. Formatnya dibaca `core/src/backup.rs`; contoh bersamanya ada di `core/testdata`. */
+/** Berkas salinan akun untuk Windows. Formatnya dibaca `core/src/backup.rs`; contoh bersamanya ada di `core/testdata`. */
 data class MovedCookie(val name: String, val value: String, val domain: String, val path: String,
                        val secure: Boolean, val httpOnly: Boolean, val expires: Long?)
 data class MovedAccount(val id: String, val name: String, val tags: String, val pinned: Boolean, val cookies: List<MovedCookie>)
@@ -86,7 +86,7 @@ private fun movedCookies(id: String): List<MovedCookie> {
     return CookieManagerCompat.getCookieInfo(manager, "https://muse.ai/").mapNotNull(::movedCookie)
 }
 
-/** Hanya grup yang semua anggotanya ikut dipindah. */
+/** Hanya grup yang semua anggotanya ikut disalin. */
 private fun SharedPreferences.movedGroups(ids: Set<String>) = all.mapNotNull { (key, raw) ->
     if (!key.startsWith("group-") || raw !is String) return@mapNotNull null
     val row = JSONArray(raw)
@@ -128,21 +128,21 @@ fun MoveToWindows(prefs: SharedPreferences) {
                     requireNotNull(context.contentResolver.openOutputStream(uri, "wt")).use { it.write(bytes) }
                 }
                 val missing = accounts.filter { it.cookies.isEmpty() }.joinToString { it.name }
-                "Berkas pindah tersimpan: ${accounts.size} akun, ${groups.size} grup. Hapus berkasnya setelah dipulihkan di Windows." +
+                "Berkas tersimpan: ${accounts.size} akun, ${groups.size} grup. Salin ke laptop lewat USB, lalu hapus setelah dipulihkan di Windows." +
                     if (missing.isEmpty()) "" else " Perlu login ulang di Windows: $missing."
             } catch (e: CancellationException) { throw e }
-            catch (_: Exception) { "Berkas pindah gagal dibuat. Periksa ruang penyimpanan, lalu ulangi." }
+            catch (_: Exception) { "Berkas gagal dibuat. Periksa ruang penyimpanan, lalu ulangi." }
             finally { key.fill(' '); busy = false }
         }
     }
-    OutlinedButton({ picked = emptySet(); forget(); choosing = true }, enabled = supported && !busy) { Text("Pindahkan ke Windows") }
-    Text(if (supported) "Membawa akun beserta sesi loginnya ke aplikasi Windows. Akun di HP tidak dihapus."
-        else "Pindahkan ke Windows memerlukan Android System WebView yang lebih baru.", style = MaterialTheme.typography.bodySmall)
+    OutlinedButton({ picked = emptySet(); forget(); choosing = true }, enabled = supported && !busy) { Text("Salin ke Windows") }
+    Text(if (supported) "Menyalin akun beserta sesi loginnya ke aplikasi Windows. Akun di HP tetap ada."
+        else "Salin ke Windows memerlukan Android System WebView yang lebih baru.", style = MaterialTheme.typography.bodySmall)
     if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
     if (status.isNotEmpty()) Text(status, Modifier.padding(vertical = 8.dp), style = MaterialTheme.typography.bodyMedium)
     if (!choosing) return
     val accounts = remember { prefs.getStringSet("ids", emptySet()).orEmpty().map { prefs.account(it) }.sortedBy { it.name.lowercase() } }
-    AlertDialog({ choosing = false; forget() }, title = { Text("Pindahkan ke Windows") }, text = {
+    AlertDialog({ choosing = false; forget() }, title = { Text("Salin ke Windows") }, text = {
         Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("Siapa pun yang punya berkas dan kata sandinya bisa masuk ke akun Muse Anda. Jangan kirim lewat chat, dan hapus setelah dipakai.",
                 color = MaterialTheme.colorScheme.error)

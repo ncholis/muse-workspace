@@ -4,10 +4,17 @@ Semua perubahan penting Muse Workspace dicatat di sini. Susunannya mengikuti [Ke
 
 ## Belum dirilis
 
-- **Kode undangan** (Windows dan Android): ambil kode undangan dari semua akun yang login sekaligus, tambahkan kode sendiri lewat tempelan atau berkas `.txt`, lalu centang yang mau disalin atau diekspor ke CSV. **Salin ajakan** menyalin teks ajakan dari Muse. Kode tetap ditukar sendiri di Muse.
-- **Pindahkan ke Windows** (Android, uji coba): pilih akun di **Setelan → Cadangan**, lalu pulihkan berkasnya di Windows lewat **Pengaturan → Pulihkan** beserta sesi loginnya. Berkasnya terenkripsi, tetapi tetap setara dengan akses ke akun itu. VPN dan proxy tidak ikut.
-- Windows: status login akun langsung diperiksa setelah pemulihan.
-- Pemakaian kuota di kartu akun: persentase terpakai, waktu reset, dan sisa token tambahan. Di Android ada di **Detail kuota**.
+## [0.9.0] - 2027-01-02
+
+- **Kode undangan** di papan Akun: ambil kode undangan dari semua akun yang login sekaligus, tambahkan kode sendiri lewat tempelan atau berkas `.txt`, lalu centang yang mau disalin atau diekspor ke CSV. **Salin ajakan** menyalin teks ajakan dari Muse. Kode tetap ditukar sendiri di Muse.
+- **Pengaturan → Pulihkan** menerima berkas **Salin ke Windows** dari aplikasi Android, beserta sesi loginnya. Status login akun langsung diperiksa setelah pemulihan.
+- Kartu akun menampilkan persentase kuota terpakai, waktu reset, dan sisa token tambahan.
+
+## Android 0.1.0-beta13 - 2027-01-02
+
+- **Salin ke Windows** di **Setelan → Cadangan** menyalin akun yang dipilih beserta sesi loginnya ke aplikasi Windows 0.9.0. Akun di HP tetap ada. Berkasnya terenkripsi, tetapi setara dengan akses ke akun itu. VPN dan proxy tidak ikut.
+- **Kode** di tab Akun: ambil kode undangan dari semua akun yang login sekaligus, tambahkan kode sendiri lewat tempelan atau berkas `.txt`, lalu centang yang mau disalin atau diekspor ke CSV. **Salin ajakan** menyalin teks ajakan dari Muse. Kode tetap ditukar sendiri di Muse.
+- **Detail kuota** menampilkan persentase terpakai dan sisa token tambahan.
 
 ## [0.8.0] - 2027-01-01
 
@@ -180,6 +187,7 @@ Rilis pertama untuk Windows 10 dan 11.
 - Skills, prompt cepat, tugas terjadwal, ekspor obrolan, notifikasi Windows, dan backup terenkripsi.
 - VPN khusus jendela Muse lewat WireGuard atau proxy.
 
+[0.9.0]: https://github.com/ncholis/muse-workspace/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/ncholis/muse-workspace/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/ncholis/muse-workspace/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/ncholis/muse-workspace/compare/v0.5.0...v0.6.0

@@ -81,8 +81,9 @@ The full list is in [CHANGELOG.md](CHANGELOG.md) (Indonesian).
 | Multiple accounts with separate sessions | Yes | Requires a WebView that supports multiple profiles |
 | Account search, filters, tags, and pins | Yes | Search and filters appear when there are multiple accounts |
 | Remaining quota and best-account selection | Yes | Yes |
-| Percentage used and extra tokens left | After 0.8.0 | After beta12 |
-| Collect, copy, and export invite codes | After 0.8.0 | After beta12 |
+| Percentage used and extra tokens left | From 0.9.0 | From beta13 |
+| Collect, copy, and export invite codes | From 0.9.0 | From beta13 |
+| Copy Android accounts with their sessions to Windows | Receives, from 0.9.0 | Sends, from beta13 |
 | Latest reply and typing status in the account list | Yes | Yes |
 | Muse approval buttons in the account list | Yes | Yes |
 | Small window for one account | Always on top, typing supported | View only |
@@ -286,6 +287,11 @@ Windows sessions and prompts are not copied. To sign out, use the Muse menu. Del
 1. Go to **Settings → Back up**, choose a file location, then set a password of at least 10 characters. Store the password separately because the app cannot reset it.
 2. The encrypted Android backup contains account names, tags, pins, groups, skills, and prompts. Login sessions, drafts, history, and attachments are not included. This format is Android-only, with a limit of about 8 MB. Windows backups use a different format.
 3. On the destination phone, choose **Restore**, open the file, enter the password, and check how much data will be added. Tap **Add**. Existing names are skipped. A group is only restored if all its members are new profiles. Sign in again to each new account.
+
+**Copy accounts to Windows** (from beta13 and Windows 0.9.0). Open **Setelan → Salin ke Windows** (Settings → Copy to Windows), tick the accounts, and set a password of at least 12 characters. Copy the file to the laptop over USB, then open **Settings → Restore** on Windows. The accounts stay on the phone. VPN and proxy settings are not included, so set the route on Windows first.
+
+> [!WARNING]
+> The file carries login sessions. Anyone with the file and its password can open those accounts. Do not send it over chat, and delete it after restoring. Signing out on one device may also sign out the other.
 
 To copy text, choose **⋮ → Export** in a chat or **Export** in a group room. The Markdown file is not encrypted. A chat contains up to the last 80 available messages, and a group only includes results while that room is open. Check the message count before relying on the export.
 
