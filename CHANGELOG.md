@@ -4,7 +4,10 @@ Semua perubahan penting Muse Workspace dicatat di sini. Susunannya mengikuti [Ke
 
 ## Belum dirilis
 
+## [0.8.0] - 2027-01-01
+
 - Windows: backup kini menyertakan grup beserta isi obrolannya, dan memulihkannya dengan akun yang baru. AI lain dan pengaturan VPN tetap tidak ikut, jadi AI lain perlu ditambahkan lagi ke grupnya. Backup lama tetap bisa dipulihkan.
+- Windows: grup yang semua anggotanya sudah tidak ada kini ditandai **Belum ada anggota**.
 
 ## Android 0.1.0-beta12 - 2026-12-27
 
@@ -172,6 +175,7 @@ Rilis pertama untuk Windows 10 dan 11.
 - Skills, prompt cepat, tugas terjadwal, ekspor obrolan, notifikasi Windows, dan backup terenkripsi.
 - VPN khusus jendela Muse lewat WireGuard atau proxy.
 
+[0.8.0]: https://github.com/ncholis/muse-workspace/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/ncholis/muse-workspace/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/ncholis/muse-workspace/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/ncholis/muse-workspace/compare/v0.4.0...v0.5.0
