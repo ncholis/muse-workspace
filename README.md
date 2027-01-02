@@ -3,8 +3,8 @@
 <p align="center">Pindah akun tanpa login ulang. Pantau semua Muse di satu papan dan bagi tugas dalam satu tim.</p>
 
 <p align="center">
-  <a href="https://github.com/ncholis/muse-workspace/releases/download/v0.8.0/muse-workspace_0.8.0_x64-setup.exe"><img src="https://img.shields.io/badge/Windows-0.8.0%20%C2%B7%20EXE-2563EB?style=for-the-badge" alt="Unduh Windows 0.8.0 EXE"></a>
-  <a href="https://github.com/ncholis/muse-workspace/releases/download/android-v0.1.0-beta12/MuseWorkspace-beta.apk"><img src="https://img.shields.io/badge/Android-Beta%2012%20%C2%B7%20APK-087F5B?style=for-the-badge" alt="Unduh Android Beta 12 APK"></a>
+  <a href="https://github.com/ncholis/muse-workspace/releases/download/v0.9.0/muse-workspace_0.9.0_x64-setup.exe"><img src="https://img.shields.io/badge/Windows-0.9.0%20%C2%B7%20EXE-2563EB?style=for-the-badge" alt="Unduh Windows 0.9.0 EXE"></a>
+  <a href="https://github.com/ncholis/muse-workspace/releases/download/android-v0.1.0-beta13/MuseWorkspace-beta.apk"><img src="https://img.shields.io/badge/Android-Beta%2013%20%C2%B7%20APK-087F5B?style=for-the-badge" alt="Unduh Android Beta 13 APK"></a>
 </p>
 <p align="center"><strong>Indonesia</strong> · <a href="./README.en.md">English</a></p>
 
@@ -14,7 +14,7 @@
   <sub>Tema terang di laptop dan tema Nila di browser HP. Semua akun dan percakapan adalah contoh.</sub>
 </p>
 
-<p align="center"><a href="#yang-baru-di-080">Yang baru</a> &nbsp; · &nbsp; <a href="#perbandingan-fitur">Perbandingan fitur</a> &nbsp; · &nbsp; <a href="#smart-group">Smart Group</a> &nbsp; · &nbsp; <a href="#instalasi-windows">Instalasi Windows</a> &nbsp; · &nbsp; <a href="#android-mandiri">Android mandiri</a> &nbsp; · &nbsp; <a href="#akses-dari-hp">Akses dari HP</a> &nbsp; · &nbsp; <a href="#backup-dan-privasi">Backup dan privasi</a> &nbsp; · &nbsp; <a href="#solusi-cepat">Solusi cepat</a></p>
+<p align="center"><a href="#yang-baru-di-090">Yang baru</a> &nbsp; · &nbsp; <a href="#perbandingan-fitur">Perbandingan fitur</a> &nbsp; · &nbsp; <a href="#smart-group">Smart Group</a> &nbsp; · &nbsp; <a href="#instalasi-windows">Instalasi Windows</a> &nbsp; · &nbsp; <a href="#android-mandiri">Android mandiri</a> &nbsp; · &nbsp; <a href="#akses-dari-hp">Akses dari HP</a> &nbsp; · &nbsp; <a href="#backup-dan-privasi">Backup dan privasi</a> &nbsp; · &nbsp; <a href="#solusi-cepat">Solusi cepat</a></p>
 
 ## Mulai di perangkatmu
 
@@ -22,8 +22,8 @@ Pilih **Windows** untuk memakai beberapa AI dalam satu grup atau mengatur VPN pe
 
 | Unduhan | Versi | Persyaratan |
 | --- | --- | --- |
-| [Installer Windows (.exe)](https://github.com/ncholis/muse-workspace/releases/download/v0.8.0/muse-workspace_0.8.0_x64-setup.exe) | [0.8.0](https://github.com/ncholis/muse-workspace/releases/tag/v0.8.0) | Windows 10 atau 11 x64, WebView2 |
-| [Aplikasi Android (.apk)](https://github.com/ncholis/muse-workspace/releases/download/android-v0.1.0-beta12/MuseWorkspace-beta.apk) | [0.1.0-beta12](https://github.com/ncholis/muse-workspace/releases/tag/android-v0.1.0-beta12) | Android 9 ke atas, Android System WebView |
+| [Installer Windows (.exe)](https://github.com/ncholis/muse-workspace/releases/download/v0.9.0/muse-workspace_0.9.0_x64-setup.exe) | [0.9.0](https://github.com/ncholis/muse-workspace/releases/tag/v0.9.0) | Windows 10 atau 11 x64, WebView2 |
+| [Aplikasi Android (.apk)](https://github.com/ncholis/muse-workspace/releases/download/android-v0.1.0-beta13/MuseWorkspace-beta.apk) | [0.1.0-beta13](https://github.com/ncholis/muse-workspace/releases/tag/android-v0.1.0-beta13) | Android 9 ke atas, Android System WebView |
 
 **Ingin memakai sesi laptop di HP?** Gunakan [browser HP lewat Tailscale](#akses-dari-hp) dan biarkan laptop menyala. APK menyimpan sesi sendiri. Akun, prompt, dan skill tidak otomatis tersinkron antarperangkat.
 
@@ -31,7 +31,13 @@ Pilih **Windows** untuk memakai beberapa AI dalam satu grup atau mengatur VPN pe
 2. Masuk ke [akun pertama](#akun-pertama) dan perbarui kuota.
 3. Buka chat atau tambahkan akun kedua untuk mencoba [Smart Group](#smart-group).
 
-## Yang baru di 0.8.0
+## Yang baru di 0.9.0
+
+- **Kode undangan.** Ambil kode dari semua akun sekaligus, lalu salin atau ekspor ke CSV. Untuk satu akun, pilih **⋯ → Salin kode undangan**.
+- **Salin akun dari HP.** Akun Android beserta sesinya bisa dibuka di Windows tanpa login ulang. Lihat [cara dan risikonya](#cadangan-dan-ekspor-di-android).
+- **Pemakaian kuota.** Kartu akun menampilkan persentase terpakai, waktu reset, dan sisa token tambahan.
+
+### Dari 0.8.0
 
 **Backup menyertakan grup.** Anggota, peran, dan isi obrolan grup ikut tersimpan dan pulih bersama akunnya. AI lain dan VPN tetap perlu diatur ulang. Lihat [backup dan privasi](#backup-dan-privasi).
 
@@ -63,6 +69,8 @@ Pilih **Windows** untuk memakai beberapa AI dalam satu grup atau mengatur VPN pe
 
 | Rilis | Tanggal | Sorotan |
 | --- | --- | --- |
+| [Windows 0.9.0](https://github.com/ncholis/muse-workspace/releases/tag/v0.9.0) | 2 Jan 2027 | Kode undangan, terima akun dari Android, pemakaian kuota |
+| [Android 0.1.0-beta13](https://github.com/ncholis/muse-workspace/releases/tag/android-v0.1.0-beta13) | 2 Jan 2027 | Salin ke Windows, kode undangan, sisa token |
 | [Windows 0.8.0](https://github.com/ncholis/muse-workspace/releases/tag/v0.8.0) | 1 Jan 2027 | Backup menyertakan grup beserta isi obrolannya |
 | [Windows 0.7.0](https://github.com/ncholis/muse-workspace/releases/tag/v0.7.0) | 23 Des 2026 | Tampilan baru, persetujuan di kartu akun, chat antar-Muse, jendela kecil |
 | [Android 0.1.0-beta12](https://github.com/ncholis/muse-workspace/releases/tag/android-v0.1.0-beta12) | 27 Des 2026 | WireGuard atau proxy per akun, hapus grup |
@@ -224,7 +232,7 @@ Di browser yang sudah terhubung, buka [localhost:7878](http://localhost:7878). G
 
 ## Android mandiri
 
-[Unduh APK Android 0.1.0-beta12](https://github.com/ncholis/muse-workspace/releases/download/android-v0.1.0-beta12/MuseWorkspace-beta.apk) · [Catatan rilis dan SHA-256](https://github.com/ncholis/muse-workspace/releases/tag/android-v0.1.0-beta12)
+[Unduh APK Android 0.1.0-beta13](https://github.com/ncholis/muse-workspace/releases/download/android-v0.1.0-beta13/MuseWorkspace-beta.apk) · [Catatan rilis dan SHA-256](https://github.com/ncholis/muse-workspace/releases/tag/android-v0.1.0-beta13)
 
 Versi beta untuk Android 9 atau lebih baru ini terhubung langsung ke Muse tanpa laptop atau Tailscale. Daftar akun, kuota, dan chat teks menggunakan Kotlin dan Jetpack Compose. Login dan halaman Muse berjalan di Android System WebView. Gunakan versi WebView terbaru. Login penyedia tertentu bisa menolak browser tertanam.
 

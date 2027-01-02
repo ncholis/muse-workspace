@@ -3,8 +3,8 @@
 <p align="center">Switch accounts without signing in again. See every Muse on one board and share work across your team.</p>
 
 <p align="center">
-  <a href="https://github.com/ncholis/muse-workspace/releases/download/v0.8.0/muse-workspace_0.8.0_x64-setup.exe"><img src="https://img.shields.io/badge/Windows-0.8.0%20%C2%B7%20EXE-2563EB?style=for-the-badge" alt="Download Windows 0.8.0 EXE"></a>
-  <a href="https://github.com/ncholis/muse-workspace/releases/download/android-v0.1.0-beta12/MuseWorkspace-beta.apk"><img src="https://img.shields.io/badge/Android-Beta%2012%20%C2%B7%20APK-087F5B?style=for-the-badge" alt="Download Android Beta 12 APK"></a>
+  <a href="https://github.com/ncholis/muse-workspace/releases/download/v0.9.0/muse-workspace_0.9.0_x64-setup.exe"><img src="https://img.shields.io/badge/Windows-0.9.0%20%C2%B7%20EXE-2563EB?style=for-the-badge" alt="Download Windows 0.9.0 EXE"></a>
+  <a href="https://github.com/ncholis/muse-workspace/releases/download/android-v0.1.0-beta13/MuseWorkspace-beta.apk"><img src="https://img.shields.io/badge/Android-Beta%2013%20%C2%B7%20APK-087F5B?style=for-the-badge" alt="Download Android Beta 13 APK"></a>
 </p>
 <p align="center"><a href="./README.md">Indonesia</a> · <strong>English</strong></p>
 
@@ -14,7 +14,7 @@
   <sub>Light theme on the laptop and Nila theme in the phone browser. All accounts and conversations are examples.</sub>
 </p>
 
-<p align="center"><a href="#whats-new-in-080">What's new</a> &nbsp; · &nbsp; <a href="#feature-comparison">Feature comparison</a> &nbsp; · &nbsp; <a href="#smart-group">Smart Group</a> &nbsp; · &nbsp; <a href="#windows-installation">Windows installation</a> &nbsp; · &nbsp; <a href="#standalone-android">Standalone Android</a> &nbsp; · &nbsp; <a href="#phone-browser-access">Phone browser access</a> &nbsp; · &nbsp; <a href="#backup-and-privacy">Backup and privacy</a> &nbsp; · &nbsp; <a href="#quick-fixes">Quick fixes</a></p>
+<p align="center"><a href="#whats-new-in-090">What's new</a> &nbsp; · &nbsp; <a href="#feature-comparison">Feature comparison</a> &nbsp; · &nbsp; <a href="#smart-group">Smart Group</a> &nbsp; · &nbsp; <a href="#windows-installation">Windows installation</a> &nbsp; · &nbsp; <a href="#standalone-android">Standalone Android</a> &nbsp; · &nbsp; <a href="#phone-browser-access">Phone browser access</a> &nbsp; · &nbsp; <a href="#backup-and-privacy">Backup and privacy</a> &nbsp; · &nbsp; <a href="#quick-fixes">Quick fixes</a></p>
 
 ## Get started
 
@@ -22,8 +22,8 @@ Choose **Windows** to mix AI providers in a group or set a VPN per account. Choo
 
 | Download | Version | Requirements |
 | --- | --- | --- |
-| [Windows installer (.exe)](https://github.com/ncholis/muse-workspace/releases/download/v0.8.0/muse-workspace_0.8.0_x64-setup.exe) | [0.8.0](https://github.com/ncholis/muse-workspace/releases/tag/v0.8.0) | Windows 10 or 11 x64, WebView2 |
-| [Android app (.apk)](https://github.com/ncholis/muse-workspace/releases/download/android-v0.1.0-beta12/MuseWorkspace-beta.apk) | [0.1.0-beta12](https://github.com/ncholis/muse-workspace/releases/tag/android-v0.1.0-beta12) | Android 9 or later, Android System WebView |
+| [Windows installer (.exe)](https://github.com/ncholis/muse-workspace/releases/download/v0.9.0/muse-workspace_0.9.0_x64-setup.exe) | [0.9.0](https://github.com/ncholis/muse-workspace/releases/tag/v0.9.0) | Windows 10 or 11 x64, WebView2 |
+| [Android app (.apk)](https://github.com/ncholis/muse-workspace/releases/download/android-v0.1.0-beta13/MuseWorkspace-beta.apk) | [0.1.0-beta13](https://github.com/ncholis/muse-workspace/releases/tag/android-v0.1.0-beta13) | Android 9 or later, Android System WebView |
 
 **Want to use your laptop session on your phone?** Use the [phone browser via Tailscale](#phone-browser-access) and leave your laptop on. The APK stores its own session. Accounts, prompts, and skills do not sync automatically between devices.
 
@@ -31,7 +31,13 @@ Choose **Windows** to mix AI providers in a group or set a VPN per account. Choo
 2. Sign in to your [first account](#first-account) and refresh its quota.
 3. Open a chat or add another account to try [Smart Group](#smart-group).
 
-## What's new in 0.8.0
+## What's new in 0.9.0
+
+- **Invite codes.** Collect codes from all accounts at once, then copy them or export to CSV. For one account, choose **⋯ → Salin kode undangan** (copy invite code).
+- **Copy accounts from your phone.** Open Android accounts with their sessions on Windows without signing in again. See [how it works and the risks](#backup-and-export-on-android).
+- **Quota usage.** Account cards show the percentage used, the reset time, and extra tokens left.
+
+### From 0.8.0
 
 **Backups include groups.** Group members, roles, and chat history are saved and restored with their accounts. Other AIs and VPN settings still need to be set up again. See [backup and privacy](#backup-and-privacy).
 
@@ -63,6 +69,8 @@ Choose **Windows** to mix AI providers in a group or set a VPN per account. Choo
 
 | Release | Date | Highlights |
 | --- | --- | --- |
+| [Windows 0.9.0](https://github.com/ncholis/muse-workspace/releases/tag/v0.9.0) | 2 Jan 2027 | Invite codes, accepts accounts from Android, quota usage |
+| [Android 0.1.0-beta13](https://github.com/ncholis/muse-workspace/releases/tag/android-v0.1.0-beta13) | 2 Jan 2027 | Copy to Windows, invite codes, tokens left |
 | [Windows 0.8.0](https://github.com/ncholis/muse-workspace/releases/tag/v0.8.0) | 1 Jan 2027 | Backups include groups and their chat history |
 | [Windows 0.7.0](https://github.com/ncholis/muse-workspace/releases/tag/v0.7.0) | 23 Dec 2026 | New look, approvals on account cards, Muse-to-Muse chat, small window |
 | [Android 0.1.0-beta12](https://github.com/ncholis/muse-workspace/releases/tag/android-v0.1.0-beta12) | 27 Dec 2026 | WireGuard or proxy per account, delete groups |
@@ -224,7 +232,7 @@ In a connected browser, open [localhost:7878](http://localhost:7878). Use the **
 
 ## Standalone Android
 
-[Download the Android 0.1.0-beta12 APK](https://github.com/ncholis/muse-workspace/releases/download/android-v0.1.0-beta12/MuseWorkspace-beta.apk) · [Release notes and SHA-256](https://github.com/ncholis/muse-workspace/releases/tag/android-v0.1.0-beta12)
+[Download the Android 0.1.0-beta13 APK](https://github.com/ncholis/muse-workspace/releases/download/android-v0.1.0-beta13/MuseWorkspace-beta.apk) · [Release notes and SHA-256](https://github.com/ncholis/muse-workspace/releases/tag/android-v0.1.0-beta13)
 
 This beta version for Android 9 or later connects directly to Muse without a laptop or Tailscale. The account list, quota, and text chat use Kotlin and Jetpack Compose. Sign-in and the Muse page run in Android System WebView. Use the latest WebView version. Some providers' sign-in may reject an embedded browser.
 
