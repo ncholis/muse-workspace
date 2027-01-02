@@ -121,7 +121,7 @@ Daftar lengkap ada di [CHANGELOG.md](CHANGELOG.md).
 | Prompt cepat dan impor skill `.md` atau `.txt` | Ya | Ya |
 | Impor `.md` atau `.txt` ke Prompt cepat | Ya, maksimal 256 KB | Ya, maksimal 256 KB |
 | Pindai folder untuk mengimpor banyak skill | Ya | — Impor satu berkas per kali |
-| Katalog produk Premium | Ya | Ya |
+| Muse Store | Ya | Ya |
 | Lihat jadwal tugas Muse | Ya | Ya |
 | Notifikasi | Notifikasi Windows | Saat sesi chat atau putaran grup aktif |
 
@@ -280,9 +280,12 @@ Yang perlu diketahui:
 - **Hanya Muse Workspace yang memakai jalur ini.** Browser dan aplikasi lain tidak ikut. VPN lain di HP bisa terputus saat WireGuard dipakai.
 - Berkas dan password disimpan terenkripsi di HP dan tidak disertakan dalam cadangan. Jika sebelumnya memakai VPN di versi lama, pilih berkasnya sekali lagi.
 
+### Muse Store di Windows dan Android
+
+- **Store** membuka Muse Store. Cari produk atau pilih kategori, lalu buka detail untuk melihat deskripsi dan melanjutkan ke Lynk.id. Harga akhir mengikuti halaman Lynk.id. Setelah mengunduh berkas, pilih **Impor produk** lalu **Skill** atau **Prompt cepat**. Koleksi tersimpan di Skills. APK menyertakan salinan katalog dan memeriksa pembaruan saat tab dibuka, maksimal sekali tiap enam jam setelah berhasil.
+
 ### Skills dan prompt di Android
 
-- **Skills → Premium** menampilkan katalog produk. Ketuk **Lihat & beli** untuk melihat harga dan melanjutkan di Lynk lewat browser. APK menyertakan salinan katalog dan memeriksa pembaruan saat tab dibuka, maksimal sekali tiap enam jam setelah berhasil.
 - Di tab **Skills**, buat instruksi atau pilih **Prompt cepat** untuk menyimpan pesan yang sering dipakai. Ketuk nama untuk mengedit. Koleksi dipakai bersama oleh akun di HP ini.
 - **Impor .md atau .txt** di tab Skills membaca satu dokumen UTF-8 hingga 1 MB dengan kolom `name` di antara baris `---`. Periksa instruksi sebelum menyimpan. Berkas lain di folder yang sama tidak ikut dibaca.
 - Di mode teks, ketuk pintasan di atas kolom pesan atau ketik `/` diikuti nama. Skill diletakkan sebelum draf dan prompt ditambahkan setelahnya. Periksa teks sebelum menekan **Kirim**.

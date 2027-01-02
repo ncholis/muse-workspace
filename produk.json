@@ -1,15 +1,15 @@
 [
   {
     "type": "Prompt",
-    "name": "Prompt prsocial task flw IG",
-    "description": "",
+    "name": "Prsocial Instagram",
+    "description": "Prompt untuk tugas follow Instagram di Prsocial.",
     "url": "https://lynk.id/nrcois/eq05q7vrp9rq",
     "added": "2026-12-19"
   },
   {
     "type": "Prompt",
-    "name": "Prompt prsocial task flw x",
-    "description": "",
+    "name": "Prsocial X",
+    "description": "Prompt untuk tugas follow X di Prsocial.",
     "url": "https://lynk.id/nrcois/loxd5zekz5dk",
     "added": "2026-12-21"
   }

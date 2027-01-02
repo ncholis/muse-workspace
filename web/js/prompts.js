@@ -49,7 +49,7 @@ function removePrompt(p) {
 }
 $('add-prompt').onclick = () => editPrompt(null);
 const promptFile = $('prompt-file');
-$('import-prompt').onclick = $('premium-import-prompt').onclick = () => promptFile.click();
+$('import-prompt').onclick = () => promptFile.click();
 promptFile.onchange = guard(async () => {
   const [file] = promptFile.files;
   promptFile.value = '';

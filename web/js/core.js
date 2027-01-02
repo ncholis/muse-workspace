@@ -141,7 +141,7 @@ function go(tab) {
   document.body.dataset.tab = tab;
   showBoardTeam();
   loadGlance();
-  if (tab === 'skills') { markProducts(); loadProducts(); }
+  if (tab === 'store') { markProducts(); loadProducts(); }
   const activeTab = tab;
   // Isi masuk berurutan hanya saat layarnya dibuka, bukan tiap data diperbarui.
   if (before !== tab) enter(tab === 'akun' ? $('stations') : tab === 'grup' ? $('groups') : document.querySelector(`.page[data-view="${tab}"]`));

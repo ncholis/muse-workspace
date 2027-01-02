@@ -21,12 +21,11 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.*
 
 @Composable
-fun ColumnScope.Skills(prefs: SharedPreferences) {
+fun ColumnScope.Skills(prefs: SharedPreferences, store: Boolean) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var entries by remember { mutableStateOf(prefs.entries()) }
     var skill by rememberSaveable { mutableStateOf(true) }
-    var premium by rememberSaveable { mutableStateOf(true) }
     var edit by remember { mutableStateOf<Entry?>(null) }
     var remove by remember { mutableStateOf<Entry?>(null) }
     var error by remember { mutableStateOf("") }
@@ -38,7 +37,6 @@ fun ColumnScope.Skills(prefs: SharedPreferences) {
         scope.launch {
             reading = true
             error = ""
-            premium = false
             skill = asSkill
             try {
                 edit = withContext(Dispatchers.IO) {
@@ -84,39 +82,37 @@ fun ColumnScope.Skills(prefs: SharedPreferences) {
     val type = MaterialTheme.typography
     val selected = entries.filter { it.skill == skill }
     Column(Modifier.weight(1f).padding(horizontal = 18.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Koleksi", Modifier.weight(1f), style = type.headlineSmall)
-            if (!premium) Button({ edit = Entry(skill) }, enabled = !reading) {
-                Icon(Icons.Default.Add, null, Modifier.size(18.dp))
-                Text(if (skill) " Buat skill" else " Buat prompt")
+        if (store) {
+            Products(reading, error, ::chooseMarkdown)
+        } else {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("Koleksi", Modifier.weight(1f), style = type.headlineSmall)
+                Button({ edit = Entry(skill) }, enabled = !reading) {
+                    Icon(Icons.Default.Add, null, Modifier.size(18.dp))
+                    Text(if (skill) " Buat skill" else " Buat prompt")
+                }
             }
-        }
-        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            FilterChip(premium, { premium = true }, { Text("Premium") }, enabled = !reading)
-            FilterChip(!premium && skill, { premium = false; skill = true }, { Text("Skills") }, enabled = !reading)
-            FilterChip(!premium && !skill, { premium = false; skill = false }, { Text("Prompt cepat") }, enabled = !reading)
-        }
-        if (premium) {
-            TextButton({ chooseMarkdown(false) }) { Text("Sudah punya filenya? Impor ke Prompt cepat") }
-            Products()
-        } else LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            if (selected.isEmpty()) item {
-                Text(if (skill) "Simpan instruksi untuk dipakai sebelum pesan di chat."
-                    else "Simpan pesan yang sering kamu pakai. Kamu bisa mengeditnya sebelum mengirim.",
-                    Modifier.padding(vertical = 18.dp), style = type.bodyMedium)
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterChip(skill, { skill = true }, { Text("Skills") }, enabled = !reading)
+                FilterChip(!skill, { skill = false }, { Text("Prompt cepat") }, enabled = !reading)
             }
-            items(selected, key = { it.id }) { entry ->
-                Surface(Modifier.animateItem().fillMaxWidth(), shape = MaterialTheme.shapes.large) { Row(verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f).clickable { edit = entry }.padding(18.dp, 16.dp)) {
-                        Text(entry.name, style = type.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        Text(entry.description.ifBlank { entry.body }, style = type.bodySmall,
-                            maxLines = 2, overflow = TextOverflow.Ellipsis)
-                    }
-                    IconButton({ remove = entry }) { Icon(Icons.Default.Delete, "Hapus " + entry.name) }
-                } }
+            LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                if (selected.isEmpty()) item {
+                    Text(if (skill) "Simpan instruksi untuk dipakai sebelum pesan di chat."
+                        else "Simpan pesan yang sering kamu pakai. Kamu bisa mengeditnya sebelum mengirim.",
+                        Modifier.padding(vertical = 18.dp), style = type.bodyMedium)
+                }
+                items(selected, key = { it.id }) { entry ->
+                    Surface(Modifier.animateItem().fillMaxWidth(), shape = MaterialTheme.shapes.large) { Row(verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f).clickable { edit = entry }.padding(18.dp, 16.dp)) {
+                            Text(entry.name, style = type.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(entry.description.ifBlank { entry.body }, style = type.bodySmall,
+                                maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        }
+                        IconButton({ remove = entry }) { Icon(Icons.Default.Delete, "Hapus " + entry.name) }
+                    } }
+                }
             }
-        }
-        if (!premium) {
             if (error.isNotEmpty()) Text(error, color = MaterialTheme.colorScheme.error)
             OutlinedButton({ chooseMarkdown(skill) }, Modifier.fillMaxWidth().padding(vertical = 12.dp),
                 enabled = !reading) { Text(when {
@@ -145,6 +141,7 @@ fun ColumnScope.Skills(prefs: SharedPreferences) {
             confirmButton = { Button({
                 prefs.saveEntry(entry.copy(name = entry.name.trim()))
                 entries = prefs.entries()
+                if (store) android.widget.Toast.makeText(context, "Tersimpan di Skills.", android.widget.Toast.LENGTH_SHORT).show()
                 edit = null
             }, enabled = !duplicate && entry.name.isNotBlank() && entry.body.isNotBlank()) { Text("Simpan") } })
     }

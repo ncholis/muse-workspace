@@ -10,11 +10,14 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.foundation.background
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
@@ -28,7 +31,8 @@ import javax.net.ssl.HttpsURLConnection
 
 private const val STORE = "https://lynk.id/nrcois"
 private const val SOURCE = "https://raw.githubusercontent.com/ncholis/muse-workspace/main/produk.json"
-private data class Product(val name: String, val kind: String, val details: String, val url: String, val added: LocalDate?) {
+private data class Product(val name: String, val kind: String, val details: String, val url: String, val added: LocalDate?,
+    val price: String, val sample: String, val platforms: String) {
     val fresh = added != null && added in LocalDate.now().minusDays(13)..LocalDate.now()
 }
 
@@ -42,13 +46,16 @@ private fun catalog(text: String): List<Product> {
         val title = p.optString("name").trim()
         if (!validProduct(url) || title.isEmpty()) return@mapNotNull null
         val date = runCatching { LocalDate.parse(p.optString("added")) }.getOrNull()
-        Product(title, p.optString("type", "Produk"), p.optString("description"), url,
-            date)
+        Product(title, p.optString("type").trim().ifBlank { "Produk" }, p.optString("description"), url,
+            date, p.optString("price"), p.optString("example"), p.optString("platforms").ifBlank { "Windows dan Android" })
     }.sortedByDescending { it.fresh }
 }
 
+internal fun matchesProduct(kind: String, name: String, details: String, category: String, query: String) =
+    (category == "Semua" || kind == category) && listOf(name, kind, details).any { it.contains(query.trim(), ignoreCase = true) }
+
 @Composable
-fun Products() {
+fun Products(reading: Boolean, error: String, choose: (Boolean) -> Unit) {
     val context = LocalContext.current
     val cache = remember { context.getSharedPreferences("catalog", 0) }
     var products by remember {
@@ -114,47 +121,99 @@ fun Products() {
             Toast.makeText(context, "Browser tidak tersedia.", Toast.LENGTH_SHORT).show()
         }
     }
+    var query by rememberSaveable { mutableStateOf("") }
+    var category by rememberSaveable { mutableStateOf("Semua") }
+    var detail by remember { mutableStateOf<Product?>(null) }
+    var importing by remember { mutableStateOf(false) }
+    val categories = (listOf("Semua") + products.map { it.kind }).distinct()
+    val active = category.takeIf { it in categories } ?: "Semua"
+    val shown = products.filter { matchesProduct(it.kind, it.name, it.details, active, query) }
+    val type = MaterialTheme.typography
+    val colors = MaterialTheme.colorScheme
     LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(vertical = 12.dp)) {
         item {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Produk premium", Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
-                OutlinedButton({ retry++ }, enabled = !refreshing && Routes.general) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("Muse Store", Modifier.weight(1f), style = type.headlineSmall)
+                TextButton({ retry++ }, enabled = !refreshing && Routes.general) {
                     Text(if (refreshing) "Memperbarui…" else "Perbarui katalog")
                 }
             }
             if (status.isNotEmpty()) Text(status, Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-                style = MaterialTheme.typography.bodySmall)
+                style = type.bodySmall)
         }
-        items(products) { p ->
-            val muted = if (p.fresh) Color(0xFFFFE6D6) else MaterialTheme.colorScheme.onSurfaceVariant
-            Surface(shape = MaterialTheme.shapes.large, modifier = Modifier.fillMaxWidth(),
-                color = if (p.fresh) Color(0xFFA83A16) else MaterialTheme.colorScheme.surface,
-                contentColor = if (p.fresh) Color.White else MaterialTheme.colorScheme.onSurface) {
-                BoxWithConstraints {
-                    val flame = p.fresh && maxWidth >= 280.dp
-                    if (flame) Image(painterResource(R.drawable.flame), null,
-                        Modifier.align(Alignment.BottomEnd).offset((-14).dp, 6.dp).height(124.dp))
-                    Column(Modifier.padding(22.dp)) {
-                        Text(p.name, style = if (p.fresh) MaterialTheme.typography.titleLarge else MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.ExtraBold)
-                        if (p.details.isNotBlank()) Text(p.details, Modifier.padding(top = 8.dp, end = if (flame) 92.dp else 0.dp), color = muted)
-                        Column(Modifier.padding(end = if (flame) 90.dp else 0.dp)) {
-                            val date = p.added?.format(java.time.format.DateTimeFormatter.ofPattern("d MMM", java.util.Locale.forLanguageTag("id")))
-                            Text(if (p.fresh) "${p.kind} baru, masuk $date" else p.kind,
-                                Modifier.padding(top = 8.dp, bottom = 20.dp), style = MaterialTheme.typography.bodyMedium, color = muted)
-                            if (p.fresh) Button({ visit(p.url) }, shape = RoundedCornerShape(9.dp),
-                                colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = Color(0xFF7D270B))) {
-                                Text("Lihat & beli")
-                            } else OutlinedButton({ visit(p.url) }) { Text("Lihat & beli") }
+        item {
+            Surface(shape = MaterialTheme.shapes.large, color = Color(0xFF0B594E), contentColor = Color.White) {
+                Box(Modifier.fillMaxWidth()) {
+                    Image(painterResource(R.drawable.store_hills), null,
+                        Modifier.align(Alignment.BottomEnd).fillMaxWidth(.72f))
+                    Box(Modifier.matchParentSize().background(Brush.horizontalGradient(
+                        .45f to Color(0xFF0B594E), .78f to Color.Transparent)))
+                    Column(Modifier.padding(16.dp)) {
+                        Text("Tambah koleksi", style = type.titleLarge)
+                        Text("Impor skill atau prompt dari Lynk.id.", Modifier.fillMaxWidth(.62f).padding(vertical = 8.dp),
+                            style = type.bodyMedium)
+                        Button({ importing = true }, enabled = !reading, colors = ButtonDefaults.buttonColors(
+                            containerColor = Color(0xFFE1F6BD), contentColor = Color(0xFF103E30))) {
+                            Text(if (reading) "Membaca…" else "Impor produk")
                         }
                     }
                 }
             }
+            if (error.isNotEmpty()) Text(error, color = colors.error)
         }
         item {
-            if (products.isEmpty()) Text("Belum ada produk.")
-            Text("Harga dan pembayaran tersedia di Lynk.", style = MaterialTheme.typography.bodySmall)
-            TextButton({ visit(STORE) }) { Text("Lihat semua produk") }
+            OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth(), singleLine = true,
+                label = { Text("Cari produk") }, shape = MaterialTheme.shapes.medium)
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                items(categories) { kind ->
+                    FilterChip(active == kind, { category = kind }, { Text(kind) })
+                }
+            }
+            Text("${shown.size} produk", style = type.titleMedium)
+        }
+        items(shown) { p ->
+            Surface(onClick = { detail = p }, shape = MaterialTheme.shapes.large, modifier = Modifier.fillMaxWidth()) {
+                Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Surface(shape = MaterialTheme.shapes.medium, color = colors.primaryContainer) {
+                        Icon(tabIcons[if (p.kind == "Prompt") 1 else 3], null, Modifier.padding(12.dp).size(24.dp))
+                    }
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(p.name, style = type.titleMedium)
+                        if (p.details.isNotBlank()) Text(p.details, style = type.bodyMedium, maxLines = 3,
+                            overflow = TextOverflow.Ellipsis)
+                        Text(listOf(p.kind, if (p.fresh) "Baru" else "", p.price).filter { it.isNotBlank() }.joinToString(" · "),
+                            style = type.labelMedium, color = colors.primary)
+                    }
+                    Text("›", style = type.headlineSmall)
+                }
+            }
+        }
+        item {
+            if (shown.isEmpty()) Text(if (products.isEmpty()) "Belum ada produk." else "Tidak ada produk yang cocok.")
+            TextButton({ visit(STORE) }) { Text("Kunjungi toko di Lynk.id ↗") }
         }
     }
+    detail?.let { p ->
+        AlertDialog({ detail = null }, title = { Text(p.name) }, text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(p.kind + " · " + p.platforms, style = type.labelLarge)
+                if (p.details.isNotBlank()) Text(p.details)
+                if (p.sample.isNotBlank()) {
+                    Text("Contoh hasil", style = type.titleSmall)
+                    Text(p.sample)
+                }
+                if (p.price.isNotBlank()) Text(p.price, style = type.titleMedium)
+                Text("Periksa harga dan isi produk di Lynk.id sebelum membeli.", style = type.bodySmall)
+            }
+        }, confirmButton = { Button({ visit(p.url) }) { Text("Lihat di Lynk.id ↗") } },
+            dismissButton = { TextButton({ detail = null }) { Text("Tutup") } })
+    }
+    if (importing) AlertDialog({ importing = false }, title = { Text("Impor produk") }, text = {
+        Text("Pilih jenis berkas .md atau .txt. Periksa isinya sebelum menyimpan ke koleksi Skills.")
+    }, confirmButton = {
+        Button({ importing = false; choose(true) }) { Text("Skill") }
+    }, dismissButton = {
+        OutlinedButton({ importing = false; choose(false) }) { Text("Prompt cepat") }
+    })
 }

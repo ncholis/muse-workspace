@@ -150,11 +150,11 @@ fun ColumnScope.Dashboard(ids: List<String>, prefs: SharedPreferences, multi: Bo
     }) {
     if (tab == 2) {
         Groups(prefs, connected, groupId, openGroup)
-    } else if (tab == 3) {
-        Skills(prefs)
-    } else if (tab == 4) {
-        Tasks(connected, open)
+    } else if (tab == 3 || tab == 4) {
+        Skills(prefs, store = tab == 4)
     } else if (tab == 5) {
+        Tasks(connected, open)
+    } else if (tab == 6) {
         Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 14.dp)) {
             Text("Pengaturan", Modifier.padding(6.dp, 4.dp, 6.dp, 14.dp), style = t.headlineSmall)
             Section("Tema", 0) { ThemePicker(prefs, dark) }
@@ -321,7 +321,7 @@ fun ColumnScope.Dashboard(ids: List<String>, prefs: SharedPreferences, multi: Bo
                 Text("ϟ  ", color = accent, style = t.titleLarge)
                 Text("Akun terbaik", color = c.onSurface)
             } else Spacer(Modifier.weight(1f))
-            TextButton({ showTab(5) }) {
+            TextButton({ showTab(6) }) {
                 val route = Routes.active
                 val lit = if (route == null || route.kind == Kind.Direct) c.onSurfaceVariant else c.primary
                 Box(Modifier.size(8.dp).background(lit, CircleShape))
@@ -337,7 +337,7 @@ fun ColumnScope.Dashboard(ids: List<String>, prefs: SharedPreferences, multi: Bo
         // Penanda meluncur ke tab yang dibuka.
         Box(Modifier.offset { IntOffset(at.roundToPx(), 0) }.width(slot).height(56.dp).background(Color.White.copy(alpha = .12f), corners.medium))
         Row {
-            listOf("Akun", "Chat", "Grup", "Skills", "Tugas", "Setelan").forEachIndexed { i, title ->
+            listOf("Akun", "Chat", "Grup", "Skills", "Store", "Tugas", "Setelan").forEachIndexed { i, title ->
                 val ink = if (i == tab) Color.White else shellInk
                 Column(Modifier.weight(1f).height(56.dp).clip(corners.medium).clickable(enabled = i != 1 || chatTarget != null) {
                     if (i == 1 && chatTarget != null) {

@@ -46,7 +46,8 @@
         <button data-tab="akun" data-icon="accounts">Akun</button>
         <button data-tab="chat" data-icon="chat">Chat</button>
         <button data-tab="grup" data-icon="group">Grup</button>
-        <button data-tab="skills" data-icon="skills">Skills<span id="skills-new" hidden><span class="sr">, ada produk baru</span></span></button>
+        <button data-tab="skills" data-icon="skills">Skills</button>
+        <button data-tab="store" data-icon="store" aria-label="Muse Store">Store<span id="store-new" hidden><span class="sr">, ada produk baru</span></span></button>
         <button data-tab="tugas" id="open-tasks" data-icon="tasks">Tugas<span id="task-count" hidden></span></button>
         <button data-tab="pengaturan" data-icon="settings" aria-label="Pengaturan" title="Pengaturan"><span>Pengaturan</span></button>
       </nav>
@@ -181,14 +182,44 @@
       </form>
     </section>
 
-    <section class="page" data-view="skills" aria-label="Skills">
+    <section class="page" data-view="store" aria-label="Muse Store">
       <header>
-        <h2>Jelajahi</h2>
-        <button id="refresh-products" type="button" data-icon="refresh"><span>Perbarui katalog</span></button>
-        <a class="button" href="https://lynk.id/nrcois" target="_blank" rel="noopener noreferrer">Lihat semua produk</a>
+        <h2>Muse Store</h2>
+        <button id="refresh-products" data-icon="refresh"><span>Perbarui katalog</span></button>
       </header>
+      <div class="store-banner">
+        <svg viewBox="0 0 360 200" aria-hidden="true">
+          <path fill="#0B594E" d="M0 0H360V200H0Z"/>
+          <path fill="#FDE19A" d="M194 85a52 52 0 1 0 104 0a52 52 0 1 0-104 0"/>
+          <path fill="#FFF2C3" d="M134 76h99l-23-3-14-6-17 2-13 4zM260 96h96l-30-5-21-6-16 6z"/>
+          <path fill="#83BB92" d="M0 140L95 60l79 54 36-27 83 51 60-68 7 8v122H0Z"/>
+          <path fill="#39927B" d="M0 130l95-40 68 46 38-15 65 28 57-39 23 8 14-13v95H0Z"/>
+          <path fill="#136553" d="M0 107Q100 86 185 148T360 104V200H0Z"/>
+          <path fill="#9BC66F" d="M75 200Q160 112 360 140V200Z"/>
+          <path fill="#FFDE95" d="M135 200Q139 185 229 167T214 149Q180 143 280 136Q201 146 248 148Q340 154 254 171T200 200Z"/>
+          <path fill="#073F35" d="M0 125Q110 142 167 200H0ZM241 200Q320 161 360 151V200ZM278 137v-33h2v33Z"/>
+          <path fill="#FF8756" d="M280 104l25 6-25 7Z"/>
+          <path fill="#073F35" d="M78 95l-8 30 4 0 -10 24 6 0 -12 24 40 0 -12 -24 6 0 -10 -24 4 0Z M106 129l-5.2 19.5 2.6 0 -6.5 15.600000000000001 3.9000000000000004 0 -7.800000000000001 15.600000000000001 26 0 -7.800000000000001 -15.600000000000001 3.9000000000000004 0 -6.5 -15.600000000000001 2.6 0Z M126 152l-4 15 2 0 -5 12 3 0 -6 12 20 0 -6 -12 3 0 -5 -12 2 0Z M311 136l-4 15 2 0 -5 12 3 0 -6 12 20 0 -6 -12 3 0 -5 -12 2 0Z M335 106l-6.4 24 3.2 0 -8 19.200000000000003 4.800000000000001 0 -9.600000000000001 19.200000000000003 32 0 -9.600000000000001 -19.200000000000003 4.800000000000001 0 -8 -19.200000000000003 3.2 0Z M354 79l-8 30 4 0 -10 24 6 0 -12 24 40 0 -12 -24 6 0 -10 -24 4 0Z"/>
+        </svg>
+        <div>
+          <h3>Tambah koleksi</h3>
+          <p>Sudah mengunduh berkas dari Lynk.id? Impor ke Skills atau Prompt cepat.</p>
+          <button id="store-import">Impor produk</button>
+        </div>
+      </div>
+      <input type="search" disabled id="store-search" placeholder="Cari produk" aria-label="Cari produk">
+      <div class="row" id="store-filter"></div>
+      <h3 id="store-count" aria-live="polite">Memuat katalog…</h3>
       <ul id="products"></ul>
-      <p>Sudah punya filenya? <button id="premium-import-prompt">Impor ke Prompt cepat</button></p>
+      <p><a href="https://lynk.id/nrcois" target="_blank" rel="noopener noreferrer">Kunjungi toko di Lynk.id ↗</a></p>
+      <dialog id="store-dialog" aria-labelledby="store-title">
+        <h2 id="store-title"></h2>
+        <div id="store-body"></div>
+        <form method="dialog" class="row end"><button>Tutup</button></form>
+      </dialog>
+    </section>
+
+    <section class="page" data-view="skills" aria-label="Skills">
       <header>
         <h2>Skills</h2>
         <button id="scan-skills">Pindai folder</button>

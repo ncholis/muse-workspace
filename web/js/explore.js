@@ -1,4 +1,4 @@
-// --- Jelajahi ---
+// --- Muse Store ---
 
 const PRODUCTS = 'https://raw.githubusercontent.com/ncholis/muse-workspace/main/produk.json';
 /** Produk dan versi baru diperiksa lagi setelah selang ini. */
@@ -9,7 +9,10 @@ const refreshProducts = $('refresh-products');
 
 const NEW_MS = 14 * 24 * 60 * 60 * 1000;
 
-const isNew = (p) => Date.now() - Date.parse(p.added) < NEW_MS;
+const isNew = (p) => {
+  const age = Date.now() - Date.parse(p.added);
+  return age >= 0 && age < NEW_MS;
+};
 
 function flame() {
   const ns = 'http://www.w3.org/2000/svg';
@@ -29,36 +32,90 @@ function flame() {
   return svg;
 }
 
-function productCard(p) {
-  const fresh = isNew(p);
-  const type = p.type || 'Produk';
-  const since = fresh && new Date(p.added).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
-  return h('li', { className: fresh ? 'hot' : '' },
-    h('div', {},
-      h('h3', { textContent: p.name }),
-      p.description ? h('p', { textContent: p.description }) : null,
-      h('span', { className: 'kind', textContent: fresh ? `${type} baru, masuk ${since}` : type }),
-      h('a', { className: 'button', href: p.url, target: '_blank', rel: 'noopener noreferrer', textContent: 'Lihat & beli', ariaLabel: `Lihat & beli ${p.name}` })),
-    fresh ? flame() : null);
+let storeCategory = 'Semua';
+
+function storeDialog(title, ...body) {
+  $('store-title').textContent = title;
+  $('store-body').replaceChildren(...body);
+  $('store-dialog').showModal();
 }
 
-/** Daftarnya dari internet, jadi hanya tautan Lynk yang boleh menjadi tombol. */
-function renderProducts(list) {
-  const valid = list.filter((p) => p?.name && /^https:\/\/lynk\.id\//.test(p.url));
-  if (list.length && !valid.length) throw new Error('Katalog tidak sah');
-  products = valid.sort((a, b) => isNew(b) - isNew(a));
-  $('products').replaceChildren(...(products.length ? products.map(productCard) : [h('li', { className: 'blank', textContent: 'Belum ada produk.' })]));
+$('store-import').onclick = () => {
+  function pick(kind) {
+    $('store-dialog').close();
+    go('skills');
+    $('import-' + kind).click();
+  }
+  storeDialog('Impor produk',
+    h('p', { textContent: 'Pilih tujuan berkas .md atau .txt yang sudah diunduh.' }),
+    h('div', { className: 'row' },
+      h('button', { textContent: 'Skill', onclick: () => pick('skill') }),
+      h('button', { textContent: 'Prompt cepat', onclick: () => pick('prompt') })));
+};
+
+function productDetails(p) {
+  storeDialog(p.name,
+    h('small', { textContent: p.type + ' · ' + (p.platforms || 'Windows dan Android') }),
+    h('p', { textContent: p.description }),
+    p.example ? h('div', {}, h('b', { textContent: 'Contoh hasil' }), h('p', { textContent: p.example })) : '',
+    p.price ? h('strong', { textContent: p.price }) : '',
+    h('p', { textContent: 'Periksa harga dan isi produk di Lynk.id sebelum membeli.' }),
+    h('a', { className: 'button primary', href: p.url, target: '_blank', rel: 'noopener noreferrer', textContent: 'Lihat di Lynk.id ↗' }));
 }
-/** Api di menu Skills menyala sampai produk barunya dilihat di perangkat ini. */
+
+function productCard(p) {
+  return h('li', {}, h('button', { onclick: () => productDetails(p) },
+    h('span', { className: 'store-icon' }, icon(p.type === 'Prompt' ? 'chat' : 'skills')),
+    h('span', { className: 'store-copy' },
+      h('strong', { textContent: p.name }),
+      h('span', { textContent: p.description }),
+      h('small', { textContent: [p.type, isNew(p) && 'Baru', p.price].filter(Boolean).join(' · ') })),
+    h('span', { textContent: '›', ariaHidden: 'true' })));
+}
+
+function filterProducts() {
+  const query = $('store-search').value.trim().toLowerCase();
+  const shown = products.filter(p => (storeCategory === 'Semua' || storeCategory === p.type) &&
+    [p.name, p.type, p.description].some(text => text.toLowerCase().includes(query)));
+  $('store-count').textContent = shown.length + ' produk';
+  for (const el of $('store-filter').children) el.setAttribute('aria-pressed', String(el.textContent === storeCategory));
+  $('products').replaceChildren(...(shown.length ? shown.map(productCard) : [
+    h('li', { className: 'blank', textContent: products.length ? 'Tidak ada produk yang cocok.' : 'Belum ada produk.' }),
+  ]));
+}
+$('store-search').oninput = filterProducts;
+
+function renderProducts(list) {
+  if (!Array.isArray(list)) throw new Error('Katalog tidak sah');
+  const valid = list.filter(p => typeof p?.name === 'string' && p.name.trim() &&
+    typeof p.url === 'string' && /^https:\/\/lynk\.id\/nrcois\/[\w-]+\/?$/.test(p.url));
+  if (list.length && !valid.length) throw new Error('Katalog tidak sah');
+  products = valid.map(p => ({ ...p, type: String(p.type || '').trim() || 'Produk',
+    description: String(p.description || '') })).sort((a, b) => isNew(b) - isNew(a));
+  const categories = new Set(['Semua', ...products.map(p => p.type)]);
+  if (!categories.has(storeCategory)) storeCategory = 'Semua';
+  $('store-filter').replaceChildren(...Array.from(categories, type => h('button', {
+    textContent: type, onclick: () => { storeCategory = type; filterProducts(); },
+  })));
+  $('store-search').disabled = false;
+  filterProducts();
+}
+
 function markProducts() {
   const fresh = products.filter(isNew).map((p) => p.url);
-  if (document.body.dataset.tab === 'skills' && fresh.length) localStorage.setItem('produk-dilihat', JSON.stringify(fresh));
+  if (document.body.dataset.tab === 'store' && fresh.length) localStorage.setItem('produk-dilihat', JSON.stringify(fresh));
   const seen = JSON.parse(localStorage.getItem('produk-dilihat') ?? '[]');
-  $('skills-new').hidden = fresh.every((url) => seen.includes(url));
+  $('store-new').hidden = fresh.every((url) => seen.includes(url));
 }
-$('skills-new').prepend(flame());
+$('store-new').prepend(flame());
 
 async function loadProducts(manual = false) {
+  if (!productsAt && !products.length) {
+    try {
+      const saved = localStorage.getItem('muse-store');
+      if (saved) renderProducts(JSON.parse(saved));
+    } catch (_) { /* Abaikan salinan lama yang rusak. */ }
+  }
   if (refreshProducts.disabled || (!manual && Date.now() - productsAt < RECHECK_MS)) return;
   const label = refreshProducts.querySelector('span');
   refreshProducts.disabled = true;
@@ -69,10 +126,12 @@ async function loadProducts(manual = false) {
     if (!res.ok) throw new Error(res.status);
     renderProducts(await res.json());
     productsAt = Date.now();
+    try { localStorage.setItem('muse-store', JSON.stringify(products)); }
+    catch (_) { /* Katalog bisa dibuka walaupun penyimpanan penuh. */ }
     markProducts();
     if (manual) toast('Katalog sudah diperbarui.');
   } catch (_) {
-    if (!productsAt) $('products').replaceChildren(h('li', { className: 'blank', textContent: 'Daftar produk belum bisa dimuat. Pilih Perbarui katalog untuk mencoba lagi.' }));
+    if (!productsAt && !products.length) $('store-count').textContent = 'Katalog belum dimuat. Pilih Perbarui katalog untuk mencoba lagi.';
     if (manual) toast('Katalog gagal diperbarui. Coba lagi.');
   } finally {
     refreshProducts.disabled = false;

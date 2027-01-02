@@ -37,7 +37,7 @@ async function start() {
   // Kode sekali pakai tidak boleh tertinggal di riwayat browser.
   if (location.hash) history.replaceState(null, '', '/');
   const tab = hash.get('tab');
-  go(['akun', 'chat', 'grup', 'tugas', 'skills', 'pengaturan'].includes(tab) ? tab : 'akun');
+  go(['akun', 'chat', 'grup', 'tugas', 'skills', 'store', 'pengaturan'].includes(tab) ? tab : 'akun');
   try {
     try {
       await load();

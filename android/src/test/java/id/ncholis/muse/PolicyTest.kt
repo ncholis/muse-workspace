@@ -56,7 +56,7 @@ class PolicyTest {
     }
 
     @Test fun ikonTabTerbaca() {
-        assertEquals(6, tabIcons.size)
+        assertEquals(7, tabIcons.size)
         assertTrue(tabIcons.all { (it.root[0] as androidx.compose.ui.graphics.vector.VectorPath).pathData.size > 4 })
     }
 
@@ -188,5 +188,11 @@ class PolicyTest {
         assertEquals("Sisa 75%", remaining(25))
         assertEquals("Sisa 0%", remaining(100))
         assertEquals("Kuota belum terbaca", remaining(-1))
+    }
+
+    @Test fun filterProduk() {
+        assertTrue(matchesProduct("Prompt", "Prsocial X", "Tugas follow", "Semua", " FOLLOW "))
+        assertTrue(matchesProduct("Prompt", "Prsocial X", "", "Prompt", "prsocial"))
+        assertTrue(!matchesProduct("Prompt", "Prsocial X", "", "Skill", ""))
     }
 }
