@@ -22,5 +22,15 @@
     "platforms": "Windows dan Android",
     "price": "Gratis",
     "example": "Dari 60 menit, 35 menit untuk bekerja, 15 menit untuk telepon, dan 10 menit untuk cadangan. Foto katalog bisa ditunda sampai besok."
+  },
+  {
+    "type": "Prompt",
+    "name": "Screenshot Analyzer",
+    "description": "Baca pesan gagal dan cek angka dari screenshot di chat Muse yang mendukung gambar. Termasuk dua latihan.",
+    "url": "https://lynk.id/nrcois/dxqxpo14p70y",
+    "added": "2027-01-03",
+    "platforms": "Windows dan Android",
+    "example": "Total hitung Rp53.000. Tagihan Rp55.000. Selisih Rp2.000. Cek rincian biaya sebelum membayar.",
+    "price": "Rp5.000"
   }
 ]
