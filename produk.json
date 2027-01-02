@@ -12,5 +12,15 @@
     "description": "Prompt untuk tugas follow X di Prsocial.",
     "url": "https://lynk.id/nrcois/loxd5zekz5dk",
     "added": "2026-12-21"
+  },
+  {
+    "type": "Paket",
+    "name": "Muse Starter Pack",
+    "description": "5 prompt cepat dan 1 skill untuk merangkum obrolan, menyiapkan balasan, dan menyusun jadwal harian.",
+    "url": "https://lynk.id/nrcois/w7m766jgmdww",
+    "added": "2027-01-03",
+    "platforms": "Windows dan Android",
+    "price": "Gratis",
+    "example": "Dari 60 menit, 35 menit untuk bekerja, 15 menit untuk telepon, dan 10 menit untuk cadangan. Foto katalog bisa ditunda sampai besok."
   }
 ]
